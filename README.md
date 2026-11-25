@@ -48,6 +48,9 @@ a change to a method's `$params` a major release, because the API changed its li
   service's scans and runs keep `cursor` and `nextCursor`.
 - 1.0.6 and older see no `next_cursor` on a page list and stop after its first page, without an error: upgrade.
 - `total` is always present; `include_total` is accepted and ignored.
+- `me()` also reads the two fields the API added to `GET /v1/me`: `Me::$effectiveScopes`, the scopes the key's owner's permissions
+  allow now (`[]` from a backend that does not send it), and `Me::$roles`, a service account's roles as `{uuid, name}` (`null` for a
+  person).
 
 ## Services in 1.0.4
 
