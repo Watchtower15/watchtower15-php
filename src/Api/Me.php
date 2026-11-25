@@ -13,7 +13,7 @@ final readonly class Me
      * @param list<string>         $scopes
      * @param array<string, mixed> $raw
      * @param list<string>         $effectiveScopes
-     * @param list<array{uuid: string, name: string}>|null $roles
+     * @param list<array<string, mixed>>|null $roles
      */
     public function __construct(
         public string $keyUuid,
@@ -30,9 +30,9 @@ final readonly class Me
         private array $raw = [],
         /** `person`, or `service_account` for an account that owns keys for automation; null from a backend that does not say (Plan_API_06 D22). */
         public ?string $accountType = null,
-        /** The key's scopes its owner's permissions allow now (a person's role, or a service account's roles): what a call can use; [] from a backend that does not say (Plan WT15-API-00031). */
+        /** The key's scopes its owner's permissions allow now: what a call can use; empty from a backend that does not say. */
         public array $effectiveScopes = [],
-        /** A service account's roles, which set what its keys may use, as `{uuid, name}`; null for a person and from a backend that does not say (Plan WT15-API-00031). */
+        /** A service account's roles, which set what its keys may use; null for a person or from a backend that does not say. */
         public ?array $roles = null,
     ) {
     }
@@ -47,13 +47,26 @@ final readonly class Me
         $key = self::object($data['key'] ?? null);
         $user = self::object($data['user'] ?? null);
         $organisation = self::object($data['organisation'] ?? null);
-        $scopes = self::strings($key['scopes'] ?? null);
+        $scopes = [];
+        foreach (is_array($key['scopes'] ?? null) ? $key['scopes'] : [] as $scope) {
+            if (is_string($scope)) {
+                $scopes[] = $scope;
+            }
+        }
+
+        $effective = [];
+        foreach (is_array($key['effective_scopes'] ?? null) ? $key['effective_scopes'] : [] as $scope) {
+            if (is_string($scope)) {
+                $effective[] = $scope;
+            }
+        }
         $roles = null;
         if (is_array($user['roles'] ?? null)) {
             $roles = [];
             foreach ($user['roles'] as $role) {
-                if (is_array($role) && is_string($role['uuid'] ?? null) && is_string($role['name'] ?? null)) {
-                    $roles[] = ['uuid' => $role['uuid'], 'name' => $role['name']];
+                if (is_array($role)) {
+                    /** @var array<string, mixed> $role */
+                    $roles[] = $role;
                 }
             }
         }
@@ -72,7 +85,7 @@ final readonly class Me
             self::string($organisation, 'name'),
             $data,
             is_string($user['account_type'] ?? null) ? $user['account_type'] : null,
-            self::strings($key['effective_scopes'] ?? null),
+            $effective,
             $roles,
         );
     }
@@ -90,19 +103,6 @@ final readonly class Me
     {
         /** @var array<string, mixed> */
         return is_array($value) ? $value : [];
-    }
-
-    /** @return list<string> the strings of a list, anything else dropped */
-    private static function strings(mixed $value): array
-    {
-        $out = [];
-        foreach (is_array($value) ? $value : [] as $item) {
-            if (is_string($item)) {
-                $out[] = $item;
-            }
-        }
-
-        return $out;
     }
 
     /**

@@ -57,19 +57,40 @@ final class MeTest extends TestCase
         self::assertSame(['x' => 1], $me->toArray());
     }
 
-    /**
-     * K7 (Plan WT15-API-00031, the owner's question 1020): `effectiveScopes` reads `key.effective_scopes` (strings only, [] when absent) and
-     * `roles` reads `user.roles` (a service account's `{uuid, name}` pairs; null for a person and from an older backend), and the
-     * constructor still takes today's positional arguments.
-     */
-    public function testK7EffectiveScopesAndRolesAreReadAndAbsentFromAnOlderBackendKeepTheirDefaults(): void
+    /** `effectiveScopes` reads `key.effective_scopes` and `roles` reads `user.roles`: a service account's, null for a person or an older backend. */
+    public function testEffectiveScopesAndRolesAreReadAndAbsentFromAnOlderBackendIsEmpty(): void
     {
         $decoded = json_decode(Harness::meBody()->getBody()->getContents(), true);
         self::assertIsArray($decoded);
         $answer = $decoded['data'];
         self::assertIsArray($answer);
 
-        // A service account: its roles, and the scopes its key may use now (a non-string entry is dropped, as in `scopes`).
+        $answer['key']['effective_scopes'] = ['tags.view', 'services.view'];
+        $answer['user']['roles'] = [['uuid' => 'r-1', 'name' => 'Monitoring']];
+        $me = \WatchTower15\Api\Me::fromData($answer);
+        self::assertSame(['tags.view', 'services.view'], $me->effectiveScopes);
+        self::assertSame([['uuid' => 'r-1', 'name' => 'Monitoring']], $me->roles);
+
+        $answer['user']['roles'] = null;
+        self::assertNull(\WatchTower15\Api\Me::fromData($answer)->roles);
+
+        unset($answer['key']['effective_scopes'], $answer['user']['roles']);
+        $older = \WatchTower15\Api\Me::fromData($answer);
+        self::assertSame([], $older->effectiveScopes);
+        self::assertNull($older->roles);
+    }
+
+    /**
+     * K7 (Plan WT15-API-00031, the owner's question 1020), beside the case above: a non-string entry of `key.effective_scopes` is dropped, as in
+     * `scopes`, and a caller that builds one by hand with today's positional arguments (`accountType` last) gets the two defaults.
+     */
+    public function testK7ANonStringEffectiveScopeIsDroppedAndThePositionalConstructorKeepsTheDefaults(): void
+    {
+        $decoded = json_decode(Harness::meBody()->getBody()->getContents(), true);
+        self::assertIsArray($decoded);
+        $answer = $decoded['data'];
+        self::assertIsArray($answer);
+
         $answer['user']['account_type'] = 'service_account';
         $answer['user']['roles'] = [['uuid' => 'r-1', 'name' => 'Deployers'], ['uuid' => 'r-2', 'name' => 'Readers']];
         $answer['key']['effective_scopes'] = ['tags.view', 7, 'servers.view'];
@@ -77,21 +98,6 @@ final class MeTest extends TestCase
         self::assertSame(['tags.view', 'servers.view'], $me->effectiveScopes);
         self::assertSame([['uuid' => 'r-1', 'name' => 'Deployers'], ['uuid' => 'r-2', 'name' => 'Readers']], $me->roles);
 
-        // A person: no roles (null), its key's effective scopes.
-        $answer['user']['account_type'] = 'person';
-        $answer['user']['roles'] = null;
-        $answer['key']['effective_scopes'] = ['tags.view'];
-        $me = \WatchTower15\Api\Me::fromData($answer);
-        self::assertSame(['tags.view'], $me->effectiveScopes);
-        self::assertNull($me->roles);
-
-        // An older backend sends neither field: the defaults.
-        unset($answer['user']['roles'], $answer['key']['effective_scopes']);
-        $me = \WatchTower15\Api\Me::fromData($answer);
-        self::assertSame([], $me->effectiveScopes);
-        self::assertNull($me->roles);
-
-        // A caller that builds one by hand with today's positional arguments is unchanged.
         $me = new \WatchTower15\Api\Me('k', 'n', 'abcd', ['tags.view'], new \DateTimeImmutable('@0'), null, 'u', 'Ada', 'ada@example.com', 'o', 'Demo', ['x' => 1], 'person');
         self::assertSame([], $me->effectiveScopes);
         self::assertNull($me->roles);
