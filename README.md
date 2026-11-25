@@ -37,6 +37,18 @@ composer require watchtower15/sdk
 - **Security fixes** ship in the newest minor release as a patch release at once (Composer blocks the install of a version
   with a published advisory). Report a vulnerability to the address in `SECURITY.md`.
 
+## Paging in 1.0.7
+
+1.0.7 follows the public API's change to its lists, and WatchTower15 chose to ship it as a patch, although the policy above makes
+a change to a method's `$params` a major release, because the API changed its lists.
+
+- The page lists (every list but log search and a service's scans and runs) page by `page` and `per_page` and answer
+  `current_page`, `per_page`, `last_page` and `total`; their `$params` lose `cursor` and gain `page` and `per_page`. `Page`
+  gains `currentPage`, `perPage` and `lastPage`, and `autoPaging()` asks for the next page by `page`. Log search and a
+  service's scans and runs keep `cursor` and `nextCursor`.
+- 1.0.6 and older see no `next_cursor` on a page list and stop after its first page, without an error: upgrade.
+- `total` is always present; `include_total` is accepted and ignored.
+
 ## Services in 1.0.4
 
 1.0.4 follows the public API's change to Services, and WatchTower15 chose to ship it as a patch, although the policy above makes such
@@ -336,7 +348,7 @@ and `me()` stays on the client.
 ```php
 $wt15 = WatchTower15\Client::fromEnvironment();
 
-$page = $wt15->servers->list(['health' => ['critical', 'warning'], 'limit' => 50, 'include_total' => true]);
+$page = $wt15->servers->list(['health' => ['critical', 'warning'], 'per_page' => 50]);
 foreach ($page->data as $server) {
     echo $server->name, ' ', $server->healthStatus, ' last seen ', $server->agentLastSeenAt?->format('c'), "\n";
 }
@@ -355,11 +367,14 @@ UTC `DateTimeImmutable`. A value that can be one of a set of words stays a strin
 breaks your code; beside it, an enum of the words known today (`WatchTower15\Api\Generated\Enums\ServersMetricsFamily`)
 helps you compare. `toArray()` returns exactly what the server sent, fields newer than the SDK included.
 
-**Paging.** A list is a `Page`: `data`, `nextCursor`, `meta` and `total` (only with `include_total`). `autoPaging()` walks
-every item of every page and fetches the next page only when you reach it:
+**Paging.** A list is a `Page`: `data`, `meta`, `total` and its paging fields. Most lists page by number: a page carries
+`currentPage`, `perPage` and `lastPage`, and the next one is asked for with `page`, your other params kept (`per_page` sets
+the page size; `limit` is the same). Log search and a service's scans and runs page by time: a page carries `nextCursor`,
+sent back as `cursor`. `hasMore()` and `autoPaging()` follow whichever form the answer has; `autoPaging()` walks every item of
+every page and fetches the next page only when you reach it:
 
 ```php
-foreach ($wt15->servers->list(['limit' => 100, 'sort' => 'name'])->autoPaging() as $server) {
+foreach ($wt15->servers->list(['per_page' => 100, 'sort' => 'name'])->autoPaging() as $server) {
     // ...
 }
 ```
@@ -435,7 +450,7 @@ use WatchTower15\Testing\FakeClient;
 use WatchTower15\Testing\MockTransport;
 
 $fake = new FakeClient();
-$fake->queue('public.servers.list', MockTransport::json(['data' => [$serverRow], 'next_cursor' => null]));
+$fake->queue('public.servers.list', MockTransport::json(['data' => [$serverRow], 'current_page' => 1, 'per_page' => 25, 'last_page' => 1, 'total' => 1]));
 
 $names = (new Inventory($fake))->serverNames();   // your code, typed against Client
 

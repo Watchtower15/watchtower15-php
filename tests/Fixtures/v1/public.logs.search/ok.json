@@ -27,6 +27,7 @@
     }
   ],
   "next_cursor": null,
+  "total": null,
   "meta": {
     "window": {
       "from": 1798761600000,

@@ -20,7 +20,7 @@ final class FakeClientSurfaceTest extends TestCase
         foreach (['queued', 'running', 'completed'] as $status) {
             $fake->queue('public.scans.view', Fixture::answer('public.scans.view', ['status' => $status]));
         }
-        $fake->queue('request:GET /servers/{server_uuid}/ports', Fixture::response(['data' => [['port' => 443]], 'next_cursor' => null]));
+        $fake->queue('request:GET /servers/{server_uuid}/ports', Fixture::response(['data' => [['port' => 443]], 'current_page' => 1, 'per_page' => 25, 'last_page' => 1, 'total' => 1]));
 
         $servers = $fake->servers->list();
         $scan = $fake->scans->waitUntilFinished($uuid);

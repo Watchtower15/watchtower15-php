@@ -29,7 +29,7 @@ class DomainsService
     /**
      * public.domains.changes — GET /domains/{domain_uuid}/changes
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, type: 'dns'|'expiry'|'ssl'} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, type: 'dns'|'expiry'|'ssl'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DomainsChangesItem>
      */
@@ -88,7 +88,7 @@ class DomainsService
     /**
      * public.domains.list — GET /domains
      *
-     * @param array{cursor?: string, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, registrar?: string, search?: string, sort?: 'dns_last_change'|'health'|'name'|'registration_expiry'|'ssl_expiry'|'uptime', status?: 'active'|'expired'|'pending'|'suspended', tag_uuids?: list<non-empty-string>} $params
+     * @param array{direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, registrar?: string, search?: string, sort?: 'dns_last_change'|'health'|'name'|'registration_expiry'|'ssl_expiry'|'uptime', status?: 'active'|'expired'|'pending'|'suspended', tag_uuids?: list<non-empty-string>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DomainsListItem>
      */
@@ -119,7 +119,7 @@ class DomainsService
     /**
      * public.domains.scans — GET /domains/{domain_uuid}/scans
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, type: 'dns'|'expiry'|'ssl'} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, type: 'dns'|'expiry'|'ssl'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DomainsScansItem>
      */

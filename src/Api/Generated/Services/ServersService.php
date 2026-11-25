@@ -53,7 +53,7 @@ class ServersService
     /**
      * public.servers.alarms — GET /servers/{server_uuid}/alarms
      *
-     * @param array{active?: bool, cursor?: string, entity_type?: 'server'|'server_port'|'server_system_service'|'server_volume', include_total?: bool, limit?: int<1, 100>, rule_slug?: list<string>, state?: 'critical'|'inactive'|'ok'|'warning'} $params
+     * @param array{active?: bool, entity_type?: 'server'|'server_port'|'server_system_service'|'server_volume', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, rule_slug?: list<string>, state?: 'critical'|'inactive'|'ok'|'warning'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersAlarmsItem>
      */
@@ -172,7 +172,7 @@ class ServersService
     /**
      * public.servers.incidents — GET /servers/{server_uuid}/incidents
      *
-     * @param array{cursor?: string, direction?: 'asc'|'desc', from?: string, include_total?: bool, limit?: int<1, 100>, period?: string, rule_slug?: list<string>, severity?: list<'critical'|'warning'>, status?: list<'acknowledged'|'open'|'resolved'>, to?: string} $params
+     * @param array{direction?: 'asc'|'desc', from?: string, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, rule_slug?: list<string>, severity?: list<'critical'|'warning'>, status?: list<'acknowledged'|'open'|'resolved'>, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersIncidentsItem>
      */
@@ -218,7 +218,7 @@ class ServersService
     /**
      * public.servers.list — GET /servers
      *
-     * @param array{archived?: bool, connectivity?: list<'catching_up'|'connected'|'delayed'|'never_seen'|'powered_off'|'rejected'|'unreachable'>, cursor?: string, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, os_type?: 'freebsd'|'linux'|'other'|'windows', search?: string, security_health?: list<'critical'|'healthy'|'unknown'|'warning'>, sort?: 'agent_status'|'health_status'|'hostname'|'last_seen'|'name', status?: list<'active'|'pending_approval'|'revoked'>, tag_uuids?: list<non-empty-string>} $params
+     * @param array{archived?: bool, connectivity?: list<'catching_up'|'connected'|'delayed'|'never_seen'|'powered_off'|'rejected'|'unreachable'>, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, os_type?: 'freebsd'|'linux'|'other'|'windows', page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, security_health?: list<'critical'|'healthy'|'unknown'|'warning'>, sort?: 'agent_status'|'health_status'|'hostname'|'last_seen'|'name', status?: list<'active'|'pending_approval'|'revoked'>, tag_uuids?: list<non-empty-string>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersListItem>
      */
@@ -263,7 +263,7 @@ class ServersService
     /**
      * public.servers.osUpdatesPackages — GET /servers/{server_uuid}/os-updates/packages
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, scope?: 'host'|'latest', security_only?: bool} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, scope?: 'host'|'latest', security_only?: bool} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersOsUpdatesPackagesItem>
      */
@@ -278,7 +278,7 @@ class ServersService
     /**
      * public.servers.ports — GET /servers/{server_uuid}/ports
      *
-     * @param array{cursor?: string, include_retired?: bool, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{include_retired?: bool, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersPortsItem>
      */
@@ -293,7 +293,7 @@ class ServersService
     /**
      * public.servers.processes — GET /servers/{server_uuid}/processes
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, sort_by?: 'cpu'|'memory'} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, sort_by?: 'cpu'|'memory'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersProcessesItem>
      */
@@ -428,7 +428,7 @@ class ServersService
     /**
      * public.servers.securityFindings — GET /servers/{server_uuid}/security-findings
      *
-     * @param array{cursor?: string, include_total?: bool, kev?: bool, kind?: 'indicator'|'posture'|'vulnerability', limit?: int<1, 100>, package?: string, severity?: list<'critical'|'info'|'warning'>, status?: list<'dismissed'|'fail'|'not_applicable'|'not_measured'|'open'|'pass'|'resolved'>, vulnerability_id?: string} $params
+     * @param array{include_total?: bool, kev?: bool, kind?: 'indicator'|'posture'|'vulnerability', limit?: int<1, 100>, package?: string, page?: int<1, 2147483647>, per_page?: int<1, 100>, severity?: list<'critical'|'info'|'warning'>, status?: list<'dismissed'|'fail'|'not_applicable'|'not_measured'|'open'|'pass'|'resolved'>, vulnerability_id?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<array<string, mixed>>
      */
@@ -443,7 +443,7 @@ class ServersService
     /**
      * public.servers.systemServices — GET /servers/{server_uuid}/system-services
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersSystemServicesItem>
      */
@@ -534,7 +534,7 @@ class ServersService
     /**
      * public.servers.volumes — GET /servers/{server_uuid}/volumes
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersVolumesItem>
      */
