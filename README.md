@@ -52,8 +52,11 @@ makes such a change a major release, because the API removed them and 1.0.7's mo
 - `result` (the `Services…TestRunsStartNewResult`, `…StartSavedResult` and `…ViewResult` models) is gone from a test run: read the
   run's own fields. The Services run list's `meta` no longer carries `path`.
 - `with_parameters` is no longer a `$params` key of `services->collectorPreview()`.
-- Nothing is added or changed beyond these removals and `lastRun`: `/v1/me`'s `key.effective_scopes` and `user.roles` (24 Nov 2026)
-  were already in 1.0.7's `Api\Me`, so this release adds no operation, model or field for them.
+- Beyond these removals and `lastRun`, the release carries what the API added for the Windows agent since 1.0.7: a server profile's
+  `os` (`linux` or `windows`, fixed at creation; also a filter of `serverProfiles->list()`), the `channel`, `event_ids` and
+  `min_level` of a profile's log source and its new `windows_event_log` type, the `os` filter and the rules' `applies_to_os` on
+  `alarmRules->list()`, and `memory_commit_percent` in a server's latest sample. `/v1/me`'s `key.effective_scopes` and `user.roles`
+  (24 Nov 2026) were already in 1.0.7's `Api\Me`. No operation is added.
 
 ## Services in 1.0.4
 
