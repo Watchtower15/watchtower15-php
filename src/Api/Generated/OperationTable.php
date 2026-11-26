@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = '3cb419c609a4153d176232785cc6e387e86136da2d554b25f7fe6abbde6991d0';
+    public const SPEC_SHA256 = 'f7c3bcd89771e60ef0165184132037c4e991585e853cd8f7c7511f4e0155c9fd';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -1786,7 +1786,7 @@ final class OperationTable
             'path' => '/services/collector-preview',
             'pathParams' => [],
             'query' => [],
-            'body' => ['all', 'any', 'selection', 'servers', 'with_parameters'],
+            'body' => ['all', 'any', 'selection', 'servers'],
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\ServicesCollectorPreview::class,
@@ -1946,18 +1946,6 @@ final class OperationTable
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\ServicesRunsView::class,
-            'status' => 200,
-            'idempotent' => true,
-        ],
-        'public.services.scans' => [
-            'method' => 'GET',
-            'path' => '/services/{service_uuid}/scans',
-            'pathParams' => ['service_uuid'],
-            'query' => ['cursor', 'include_total', 'limit', 'type'],
-            'body' => null,
-            'paged' => true,
-            'meta' => \WatchTower15\Api\Generated\Models\ServicesScansMeta::class,
-            'model' => \WatchTower15\Api\Generated\Models\ServicesScansItem::class,
             'status' => 200,
             'idempotent' => true,
         ],

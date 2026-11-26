@@ -19,8 +19,6 @@ use WatchTower15\Api\Generated\Models\ServicesRunNow;
 use WatchTower15\Api\Generated\Models\ServicesRunsListItem;
 use WatchTower15\Api\Generated\Models\ServicesRunsListMeta;
 use WatchTower15\Api\Generated\Models\ServicesRunsView;
-use WatchTower15\Api\Generated\Models\ServicesScansItem;
-use WatchTower15\Api\Generated\Models\ServicesScansMeta;
 use WatchTower15\Api\Generated\Models\ServicesTestRunsStartNew;
 use WatchTower15\Api\Generated\Models\ServicesTestRunsStartSaved;
 use WatchTower15\Api\Generated\Models\ServicesTestRunsView;
@@ -42,7 +40,7 @@ class ServicesService
     /**
      * public.services.collectorPreview — POST /services/collector-preview
      *
-     * @param array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection: 'servers'|'tags', servers?: list<non-empty-string>|null, with_parameters?: bool|null} $params
+     * @param array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection: 'servers'|'tags', servers?: list<non-empty-string>|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return ServicesCollectorPreview
      */
@@ -247,21 +245,6 @@ class ServicesService
         assert($result instanceof ServicesRunsView);
 
         return $result;
-    }
-
-    /**
-     * public.services.scans — GET /services/{service_uuid}/scans
-     *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, type: 'reachability'|'response'} $params
-     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
-     * @return Page<ServicesScansItem>
-     */
-    public function scans(string $serviceUuid, array $params, RequestOptions|array|null $options = null): Page
-    {
-        /** @var Page<ServicesScansItem> $page */
-        $page = $this->operations->page('public.services.scans', ['service_uuid' => $serviceUuid], $params, $options);
-
-        return $page;
     }
 
     /**

@@ -37,6 +37,24 @@ composer require watchtower15/sdk
 - **Security fixes** ship in the newest minor release as a patch release at once (Composer blocks the install of a version
   with a published advisory). Report a vulnerability to the address in `SECURITY.md`.
 
+## Services in 1.0.8
+
+1.0.8 follows the public API's retirement of the single-check path: a Service is now judged on its runs alone, and the fields
+and the endpoint that served the old check results are gone. WatchTower15 chose to ship it as a patch, although the policy above
+makes such a change a major release, because the API removed them and 1.0.7's models no longer described a Service or a test run.
+
+- `services->scans()` (`GET /v1/services/{service_uuid}/scans`) and the `ServicesScansItem`, `ServicesScansMeta` models and the
+  `Enums\ServicesScansType` enum are removed.
+- `latestReachability` and `latestResponse` (and their `Services…LatestReachability` and `Services…LatestResponse` models) are
+  gone from every Service model. A Service carries `lastRun` instead: `at`, `durationMs`, `verdict`, `failedReason`,
+  `failedReasonText` and `failedStep` (`name`, `position`, `uuid`). `Enums\Verdict` is new: `failing`, `passing`, `pending`,
+  `refused`.
+- `result` (the `Services…TestRunsStartNewResult`, `…StartSavedResult` and `…ViewResult` models) is gone from a test run: read the
+  run's own fields. The Services run list's `meta` no longer carries `path`.
+- `with_parameters` is no longer a `$params` key of `services->collectorPreview()`.
+- Nothing is added or changed beyond these removals and `lastRun`: `/v1/me`'s `key.effective_scopes` and `user.roles` (24 Nov 2026)
+  were already in 1.0.7's `Api\Me`, so this release adds no operation, model or field for them.
+
 ## Services in 1.0.4
 
 1.0.4 follows the public API's change to Services, and WatchTower15 chose to ship it as a patch, although the policy above makes such

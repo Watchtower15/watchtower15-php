@@ -7,8 +7,10 @@ declare(strict_types=1);
 namespace WatchTower15\Api\Generated\Enums;
 
 /** The known values; the API may add more, so a model keeps the raw string beside this. */
-enum ServicesScansType: string
+enum Verdict: string
 {
-    case Reachability = 'reachability';
-    case Response = 'response';
+    case Failing = 'failing';
+    case Passing = 'passing';
+    case Pending = 'pending';
+    case Refused = 'refused';
 }

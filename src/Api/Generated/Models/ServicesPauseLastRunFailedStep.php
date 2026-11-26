@@ -9,14 +9,15 @@ namespace WatchTower15\Api\Generated\Models;
 use WatchTower15\Api\Hydratable;
 use WatchTower15\Internal\Hydrate;
 
-final readonly class ServicesTestRunsStartSavedResult implements Hydratable
+final readonly class ServicesPauseLastRunFailedStep implements Hydratable
 {
     /**
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
-        public ?ServicesTestRunsStartSavedResultReachability $reachability,
-        public ?ServicesTestRunsStartSavedResultResponse $response,
+        public ?string $name,
+        public ?int $position,
+        public string $uuid,
         private array $raw = [],
     ) {
     }
@@ -27,8 +28,9 @@ final readonly class ServicesTestRunsStartSavedResult implements Hydratable
     public static function fromArray(array $data): static
     {
         return new static(
-            reachability: isset($data['reachability']) ? ServicesTestRunsStartSavedResultReachability::fromArray(Hydrate::array($data['reachability'])) : null,
-            response: isset($data['response']) ? ServicesTestRunsStartSavedResultResponse::fromArray(Hydrate::array($data['response'])) : null,
+            name: isset($data['name']) ? Hydrate::string($data['name']) : null,
+            position: isset($data['position']) ? Hydrate::int($data['position']) : null,
+            uuid: Hydrate::string($data['uuid'] ?? null),
             raw: $data,
         );
     }

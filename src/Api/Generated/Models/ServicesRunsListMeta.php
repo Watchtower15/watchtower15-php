@@ -16,7 +16,6 @@ final readonly class ServicesRunsListMeta implements Hydratable
      */
     public function __construct(
         public ?\DateTimeImmutable $historyOnlyBefore,
-        public string $path,
         private array $raw = [],
     ) {
     }
@@ -28,7 +27,6 @@ final readonly class ServicesRunsListMeta implements Hydratable
     {
         return new static(
             historyOnlyBefore: isset($data['history_only_before']) ? Hydrate::instant($data['history_only_before']) : null,
-            path: Hydrate::string($data['path'] ?? null),
             raw: $data,
         );
     }
