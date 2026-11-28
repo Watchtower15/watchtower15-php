@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = '8c6158021322766bd514ed55e0b02d1d2fd9e26e4973c70cc08bb7b337ed9b77';
+    public const SPEC_SHA256 = '3df9fbc0dacce05779121fdf92cd501344e9720b04ed5bdc0bab0c9f2bce64d4';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
