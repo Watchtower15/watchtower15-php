@@ -37,16 +37,16 @@ composer require watchtower15/sdk
 - **Security fixes** ship in the newest minor release as a patch release at once (Composer blocks the install of a version
   with a published advisory). Report a vulnerability to the address in `SECURITY.md`.
 
-## Paging in 1.0.8
+## Paging in 1.0.9
 
-1.0.8 follows the public API's change to its lists, and WatchTower15 chose to ship it as a patch, although the policy above makes
+1.0.9 follows the public API's change to its lists, and WatchTower15 chose to ship it as a patch, although the policy above makes
 a change to a method's `$params` a major release, because the API changed its lists.
 
 - The page lists (every list but log search and a service's scans and runs) page by `page` and `per_page` and answer
   `current_page`, `per_page`, `last_page` and `total`; their `$params` lose `cursor` and gain `page` and `per_page`. `Page`
   gains `currentPage`, `perPage` and `lastPage`, and `autoPaging()` asks for the next page by `page`. Log search and a
   service's scans and runs keep `cursor` and `nextCursor`.
-- 1.0.7 and older see no `next_cursor` on a page list and stop after its first page, without an error: upgrade.
+- 1.0.8 and older see no `next_cursor` on a page list and stop after its first page, without an error: upgrade.
 - `total` is always present; `include_total` is accepted and ignored.
 
 ## Services in 1.0.4
