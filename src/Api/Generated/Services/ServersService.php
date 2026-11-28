@@ -10,6 +10,9 @@ use WatchTower15\Api\Generated\Models\ServersAlarmsItem;
 use WatchTower15\Api\Generated\Models\ServersAlarmsMeta;
 use WatchTower15\Api\Generated\Models\ServersApprove;
 use WatchTower15\Api\Generated\Models\ServersArchive;
+use WatchTower15\Api\Generated\Models\ServersContainer;
+use WatchTower15\Api\Generated\Models\ServersContainersItem;
+use WatchTower15\Api\Generated\Models\ServersContainersMeta;
 use WatchTower15\Api\Generated\Models\ServersDiskReport;
 use WatchTower15\Api\Generated\Models\ServersDismissSecurityFinding;
 use WatchTower15\Api\Generated\Models\ServersForgetPort;
@@ -108,6 +111,36 @@ class ServersService
         $this->operations->call('public.servers.clearIndicatorPolicy', ['server_uuid' => $serverUuid, 'indicator' => $indicator], $params, $options);
 
         return null;
+    }
+
+    /**
+     * public.servers.container — GET /servers/{server_uuid}/containers/{container_uuid}
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return ServersContainer
+     */
+    public function container(string $serverUuid, string $containerUuid, array $params = [], RequestOptions|array|null $options = null): ServersContainer
+    {
+        $result = $this->operations->call('public.servers.container', ['server_uuid' => $serverUuid, 'container_uuid' => $containerUuid], $params, $options);
+        assert($result instanceof ServersContainer);
+
+        return $result;
+    }
+
+    /**
+     * public.servers.containers — GET /servers/{server_uuid}/containers
+     *
+     * @param array{cursor?: string, direction?: 'asc'|'desc', image_digest?: string, include_total?: bool, inventory_status?: list<'failed'|'ok'|'pending'|'unsupported'>, limit?: int<1, 100>, runtime?: list<'containerd'|'cri-o'|'docker'|'podman'|'unknown'>, search?: string, sort?: 'findings'|'image_ref'|'last_seen'|'started_at', state?: list<'gone'|'running'>} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return Page<ServersContainersItem>
+     */
+    public function containers(string $serverUuid, array $params = [], RequestOptions|array|null $options = null): Page
+    {
+        /** @var Page<ServersContainersItem> $page */
+        $page = $this->operations->page('public.servers.containers', ['server_uuid' => $serverUuid], $params, $options);
+
+        return $page;
     }
 
     /**
@@ -428,7 +461,7 @@ class ServersService
     /**
      * public.servers.securityFindings — GET /servers/{server_uuid}/security-findings
      *
-     * @param array{cursor?: string, include_total?: bool, kev?: bool, kind?: 'indicator'|'posture'|'vulnerability', limit?: int<1, 100>, package?: string, severity?: list<'critical'|'info'|'warning'>, status?: list<'dismissed'|'fail'|'not_applicable'|'not_measured'|'open'|'pass'|'resolved'>, vulnerability_id?: string} $params
+     * @param array{container_uuid?: non-empty-string, cursor?: string, include_total?: bool, kev?: bool, kind?: 'indicator'|'posture'|'vulnerability', limit?: int<1, 100>, location?: 'container'|'host', package?: string, severity?: list<'critical'|'info'|'warning'>, source?: list<'library'|'os_package'|'runtime'>, status?: list<'dismissed'|'fail'|'not_applicable'|'not_measured'|'open'|'pass'|'resolved'>, vulnerability_id?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<array<string, mixed>>
      */
