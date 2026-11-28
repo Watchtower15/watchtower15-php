@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = 'c6a9ee333d346ffc6a09c8a35a9367f77d5c19190ff88f2aecdc8f7283ce11a1';
+    public const SPEC_SHA256 = '9c9a91f56679cd86c67fc2d015f015d7a1fec8487481a2519dcc66cc40d3f8bb';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -1205,18 +1205,6 @@ final class OperationTable
             'status' => 200,
             'idempotent' => true,
         ],
-        'public.securityImages.list' => [
-            'method' => 'GET',
-            'path' => '/security/images',
-            'pathParams' => [],
-            'query' => ['cursor', 'direction', 'image_digest', 'include_total', 'kev', 'limit', 'search', 'severity', 'sort', 'vulnerability_id'],
-            'body' => null,
-            'paged' => true,
-            'meta' => \WatchTower15\Api\Generated\Models\SecurityImagesListMeta::class,
-            'model' => \WatchTower15\Api\Generated\Models\SecurityImagesListItem::class,
-            'status' => 200,
-            'idempotent' => true,
-        ],
         'public.serverProfiles.alarmTemplates' => [
             'method' => 'GET',
             'path' => '/server-profiles/{server_profile_uuid}/alarm-templates',
@@ -1443,30 +1431,6 @@ final class OperationTable
             'meta' => null,
             'model' => null,
             'status' => 204,
-            'idempotent' => true,
-        ],
-        'public.servers.container' => [
-            'method' => 'GET',
-            'path' => '/servers/{server_uuid}/containers/{container_uuid}',
-            'pathParams' => ['server_uuid', 'container_uuid'],
-            'query' => [],
-            'body' => null,
-            'paged' => false,
-            'meta' => null,
-            'model' => \WatchTower15\Api\Generated\Models\ServersContainer::class,
-            'status' => 200,
-            'idempotent' => true,
-        ],
-        'public.servers.containers' => [
-            'method' => 'GET',
-            'path' => '/servers/{server_uuid}/containers',
-            'pathParams' => ['server_uuid'],
-            'query' => ['cursor', 'direction', 'image_digest', 'include_total', 'inventory_status', 'limit', 'runtime', 'search', 'sort', 'state'],
-            'body' => null,
-            'paged' => true,
-            'meta' => \WatchTower15\Api\Generated\Models\ServersContainersMeta::class,
-            'model' => \WatchTower15\Api\Generated\Models\ServersContainersItem::class,
-            'status' => 200,
             'idempotent' => true,
         ],
         'public.servers.delete' => [
@@ -1725,7 +1689,7 @@ final class OperationTable
             'method' => 'GET',
             'path' => '/servers/{server_uuid}/security-findings',
             'pathParams' => ['server_uuid'],
-            'query' => ['container_uuid', 'cursor', 'include_total', 'kev', 'kind', 'limit', 'location', 'package', 'severity', 'source', 'status', 'vulnerability_id'],
+            'query' => ['cursor', 'include_total', 'kev', 'kind', 'limit', 'package', 'severity', 'status', 'vulnerability_id'],
             'body' => null,
             'paged' => true,
             'meta' => null,

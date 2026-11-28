@@ -22,7 +22,6 @@ use WatchTower15\Api\Generated\Services\LogSourcesService;
 use WatchTower15\Api\Generated\Services\LogsService;
 use WatchTower15\Api\Generated\Services\MetricSourcesService;
 use WatchTower15\Api\Generated\Services\OrganisationService;
-use WatchTower15\Api\Generated\Services\SecurityImagesService;
 use WatchTower15\Api\Generated\Services\ServerProfilesService;
 use WatchTower15\Api\Generated\Services\ServersService;
 use WatchTower15\Api\Generated\Services\ServicesService;
@@ -53,7 +52,6 @@ trait ServiceProperties
     public readonly MetricSourcesService $metricSources;
     public readonly OrganisationService $organisation;
     public readonly ScansService $scans;
-    public readonly SecurityImagesService $securityImages;
     public readonly ServerProfilesService $serverProfiles;
     public readonly ServersService $servers;
     public readonly ServicesService $services;
@@ -81,7 +79,6 @@ trait ServiceProperties
         $this->metricSources = new MetricSourcesService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
         $this->organisation = new OrganisationService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
         $this->scans = new ScansService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
-        $this->securityImages = new SecurityImagesService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
         $this->serverProfiles = new ServerProfilesService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
         $this->servers = new ServersService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
         $this->services = new ServicesService($operations); // @phpstan-ignore property.readOnlyAssignNotInConstructor
