@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = '9c9a91f56679cd86c67fc2d015f015d7a1fec8487481a2519dcc66cc40d3f8bb';
+    public const SPEC_SHA256 = '8c6158021322766bd514ed55e0b02d1d2fd9e26e4973c70cc08bb7b337ed9b77';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -94,7 +94,7 @@ final class OperationTable
             'path' => '/alarm-policies',
             'pathParams' => [],
             'query' => [],
-            'body' => ['all_channels', 'all_groups', 'all_groups_channels', 'all_users', 'all_users_channels', 'name', 'notifies'],
+            'body' => ['all_channels', 'all_groups', 'all_groups_channels', 'all_users', 'all_users_channels', 'critical', 'critical_uses_warning', 'name', 'notifies'],
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\AlarmPoliciesCreate::class,
@@ -130,7 +130,7 @@ final class OperationTable
             'path' => '/alarm-policies/{policy_uuid}',
             'pathParams' => ['policy_uuid'],
             'query' => [],
-            'body' => ['all_channels', 'all_groups', 'all_groups_channels', 'all_users', 'all_users_channels', 'name', 'notifies'],
+            'body' => ['all_channels', 'all_groups', 'all_groups_channels', 'all_users', 'all_users_channels', 'critical', 'critical_uses_warning', 'name', 'notifies'],
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\AlarmPoliciesUpdate::class,
