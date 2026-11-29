@@ -23,7 +23,7 @@ class AlarmPoliciesService
     /**
      * public.alarmPolicies.create — POST /alarm-policies
      *
-     * @param array{all_channels?: bool|null, all_groups?: bool|null, all_groups_channels?: list<'email'|'sms'|'whatsapp'>|null, all_users?: bool|null, all_users_channels?: list<'email'|'sms'|'whatsapp'>|null, name: string, notifies?: list<array{channels?: list<'email'|'sms'|'whatsapp'>|null, target_type?: 'contact_group'|'destination'|'user', target_uuid?: non-empty-string}>|null} $params
+     * @param array{all_channels?: bool|null, all_groups?: bool|null, all_groups_channels?: list<'email'|'sms'|'whatsapp'>|null, all_users?: bool|null, all_users_channels?: list<'email'|'sms'|'whatsapp'>|null, critical?: array{all_channels?: bool|null, all_groups?: bool|null, all_groups_channels?: list<'email'|'sms'|'whatsapp'>|null, all_users?: bool|null, all_users_channels?: list<'email'|'sms'|'whatsapp'>|null, notifies?: list<array{channels?: list<'email'|'sms'|'whatsapp'>|null, target_type?: 'contact_group'|'destination'|'user', target_uuid?: non-empty-string}>|null}, critical_uses_warning?: bool|null, name: string, notifies?: list<array{channels?: list<'email'|'sms'|'whatsapp'>|null, target_type?: 'contact_group'|'destination'|'user', target_uuid?: non-empty-string}>|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return AlarmPoliciesCreate
      */
@@ -67,7 +67,7 @@ class AlarmPoliciesService
     /**
      * public.alarmPolicies.update — PUT /alarm-policies/{policy_uuid}
      *
-     * @param array{all_channels?: bool|null, all_groups?: bool|null, all_groups_channels?: list<'email'|'sms'|'whatsapp'>|null, all_users?: bool|null, all_users_channels?: list<'email'|'sms'|'whatsapp'>|null, name?: string|null, notifies?: list<array{channels?: list<'email'|'sms'|'whatsapp'>|null, target_type?: 'contact_group'|'destination'|'user', target_uuid?: non-empty-string}>|null} $params
+     * @param array{all_channels?: bool|null, all_groups?: bool|null, all_groups_channels?: list<'email'|'sms'|'whatsapp'>|null, all_users?: bool|null, all_users_channels?: list<'email'|'sms'|'whatsapp'>|null, critical?: array{all_channels?: bool|null, all_groups?: bool|null, all_groups_channels?: list<'email'|'sms'|'whatsapp'>|null, all_users?: bool|null, all_users_channels?: list<'email'|'sms'|'whatsapp'>|null, notifies?: list<array{channels?: list<'email'|'sms'|'whatsapp'>|null, target_type?: 'contact_group'|'destination'|'user', target_uuid?: non-empty-string}>|null}, critical_uses_warning?: bool|null, name?: string|null, notifies?: list<array{channels?: list<'email'|'sms'|'whatsapp'>|null, target_type?: 'contact_group'|'destination'|'user', target_uuid?: non-empty-string}>|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return AlarmPoliciesUpdate
      */
