@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = '3df9fbc0dacce05779121fdf92cd501344e9720b04ed5bdc0bab0c9f2bce64d4';
+    public const SPEC_SHA256 = '0f8884b8e0aeb7120e10b0288364ac85f800c42aefd65fe2b943dce813d49a50';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -1289,6 +1289,18 @@ final class OperationTable
             'status' => 201,
             'idempotent' => true,
         ],
+        'public.serverProfiles.endAlarmSnooze' => [
+            'method' => 'DELETE',
+            'path' => '/server-profiles/{server_profile_uuid}/alarm-snooze',
+            'pathParams' => ['server_profile_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => null,
+            'status' => 204,
+            'idempotent' => true,
+        ],
         'public.serverProfiles.indicatorPolicies' => [
             'method' => 'GET',
             'path' => '/server-profiles/{server_profile_uuid}/indicator-policies',
@@ -1334,6 +1346,18 @@ final class OperationTable
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\ServerProfilesPropagateAlarmTemplates::class,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.serverProfiles.setAlarmSnooze' => [
+            'method' => 'PUT',
+            'path' => '/server-profiles/{server_profile_uuid}/alarm-snooze',
+            'pathParams' => ['server_profile_uuid'],
+            'query' => [],
+            'body' => ['duration', 'reason', 'unit'],
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\ServerProfilesAlarmSnoozeSet::class,
             'status' => 200,
             'idempotent' => true,
         ],
@@ -1467,6 +1491,18 @@ final class OperationTable
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\ServersDismissSecurityFinding::class,
             'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.servers.endAlarmSnooze' => [
+            'method' => 'DELETE',
+            'path' => '/servers/{server_uuid}/alarm-snooze',
+            'pathParams' => ['server_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => null,
+            'status' => 204,
             'idempotent' => true,
         ],
         'public.servers.forgetPort' => [
@@ -1694,6 +1730,18 @@ final class OperationTable
             'paged' => true,
             'meta' => null,
             'model' => null,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.servers.setAlarmSnooze' => [
+            'method' => 'PUT',
+            'path' => '/servers/{server_uuid}/alarm-snooze',
+            'pathParams' => ['server_uuid'],
+            'query' => [],
+            'body' => ['duration', 'reason', 'unit'],
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\ServersAlarmSnoozeSet::class,
             'status' => 200,
             'idempotent' => true,
         ],
