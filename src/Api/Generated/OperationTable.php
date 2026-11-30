@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = '0f8884b8e0aeb7120e10b0288364ac85f800c42aefd65fe2b943dce813d49a50';
+    public const SPEC_SHA256 = 'aa1e6be4471eb312dce37e6fad754ac2b624e81f60ffee247c9dc79d2575e048';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -794,6 +794,18 @@ final class OperationTable
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\DomainsStartVerification::class,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.domains.timeline' => [
+            'method' => 'GET',
+            'path' => '/domains/{domain_uuid}/timeline',
+            'pathParams' => ['domain_uuid'],
+            'query' => ['cursor', 'endpoint', 'from', 'kind', 'limit', 'period', 'to'],
+            'body' => null,
+            'paged' => true,
+            'meta' => \WatchTower15\Api\Generated\Models\DomainsTimelineMeta::class,
+            'model' => \WatchTower15\Api\Generated\Models\DomainsTimelineItem::class,
             'status' => 200,
             'idempotent' => true,
         ],

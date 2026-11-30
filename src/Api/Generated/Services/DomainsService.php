@@ -13,6 +13,8 @@ use WatchTower15\Api\Generated\Models\DomainsListItem;
 use WatchTower15\Api\Generated\Models\DomainsRunScan;
 use WatchTower15\Api\Generated\Models\DomainsScansItem;
 use WatchTower15\Api\Generated\Models\DomainsStartVerification;
+use WatchTower15\Api\Generated\Models\DomainsTimelineItem;
+use WatchTower15\Api\Generated\Models\DomainsTimelineMeta;
 use WatchTower15\Api\Generated\Models\DomainsUpdate;
 use WatchTower15\Api\Generated\Models\DomainsUptime;
 use WatchTower15\Api\Generated\Models\DomainsView;
@@ -144,6 +146,21 @@ class DomainsService
         assert($result instanceof DomainsStartVerification);
 
         return $result;
+    }
+
+    /**
+     * public.domains.timeline — GET /domains/{domain_uuid}/timeline
+     *
+     * @param array{cursor?: string, endpoint?: 'http_non_www'|'http_www'|'https_non_www'|'https_www', from?: string, kind?: list<'domain_change'|'domain_endpoint_down'|'domain_endpoint_still_down'|'domain_endpoint_up'|'domain_scan_failed'|'domain_scan_recovered'>, limit?: int<1, 100>, period?: string, to?: string} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return Page<DomainsTimelineItem>
+     */
+    public function timeline(string $domainUuid, array $params = [], RequestOptions|array|null $options = null): Page
+    {
+        /** @var Page<DomainsTimelineItem> $page */
+        $page = $this->operations->page('public.domains.timeline', ['domain_uuid' => $domainUuid], $params, $options);
+
+        return $page;
     }
 
     /**

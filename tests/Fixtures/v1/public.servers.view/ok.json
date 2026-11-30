@@ -81,6 +81,7 @@
       "proxy_host": "x",
       "proxy_port": 1
     },
-    "notes": "x"
+    "notes": "x",
+    "alarm_snooze": null
   }
 }
