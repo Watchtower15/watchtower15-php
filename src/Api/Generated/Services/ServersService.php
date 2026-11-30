@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace WatchTower15\Api\Generated\Services;
 
+use WatchTower15\Api\Generated\Models\ServersAlarmSnoozeSet;
 use WatchTower15\Api\Generated\Models\ServersAlarmsItem;
 use WatchTower15\Api\Generated\Models\ServersAlarmsMeta;
 use WatchTower15\Api\Generated\Models\ServersApprove;
@@ -152,6 +153,20 @@ class ServersService
         assert($result instanceof ServersDismissSecurityFinding);
 
         return $result;
+    }
+
+    /**
+     * public.servers.endAlarmSnooze — DELETE /servers/{server_uuid}/alarm-snooze
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return null
+     */
+    public function endAlarmSnooze(string $serverUuid, array $params = [], RequestOptions|array|null $options = null): null
+    {
+        $this->operations->call('public.servers.endAlarmSnooze', ['server_uuid' => $serverUuid], $params, $options);
+
+        return null;
     }
 
     /**
@@ -438,6 +453,21 @@ class ServersService
         $page = $this->operations->page('public.servers.securityFindings', ['server_uuid' => $serverUuid], $params, $options);
 
         return $page;
+    }
+
+    /**
+     * public.servers.setAlarmSnooze — PUT /servers/{server_uuid}/alarm-snooze
+     *
+     * @param array{duration: int<1, 43200>, reason?: string|null, unit: 'days'|'hours'|'minutes'} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return ServersAlarmSnoozeSet
+     */
+    public function setAlarmSnooze(string $serverUuid, array $params, RequestOptions|array|null $options = null): ServersAlarmSnoozeSet
+    {
+        $result = $this->operations->call('public.servers.setAlarmSnooze', ['server_uuid' => $serverUuid], $params, $options);
+        assert($result instanceof ServersAlarmSnoozeSet);
+
+        return $result;
     }
 
     /**
