@@ -39,7 +39,7 @@ composer require watchtower15/sdk
 
 ## Paging in 1.0.12
 
-1.0.9 follows the public API's change to its lists, and WatchTower15 chose to ship it as a patch, although the policy above makes
+1.0.12 follows the public API's change to its lists, and WatchTower15 chose to ship it as a patch, although the policy above makes
 a change to a method's `$params` a major release, because the API changed its lists.
 
 - The page lists (every list but log search and a service's scans and runs) page by `page` and `per_page` and answer
