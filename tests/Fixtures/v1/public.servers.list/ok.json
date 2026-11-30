@@ -25,7 +25,8 @@
       ],
       "console_url": "x",
       "supplier_identifier": null,
-      "supplier_name": null
+      "supplier_name": null,
+      "alarm_snoozed_until": null
     }
   ],
   "current_page": 1,

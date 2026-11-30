@@ -37,7 +37,7 @@ composer require watchtower15/sdk
 - **Security fixes** ship in the newest minor release as a patch release at once (Composer blocks the install of a version
   with a published advisory). Report a vulnerability to the address in `SECURITY.md`.
 
-## Paging in 1.0.9
+## Paging in 1.0.12
 
 1.0.9 follows the public API's change to its lists, and WatchTower15 chose to ship it as a patch, although the policy above makes
 a change to a method's `$params` a major release, because the API changed its lists.

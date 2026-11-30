@@ -19,6 +19,7 @@ final readonly class ServicesCreate implements Hydratable
      */
     public function __construct(
         public bool $active,
+        public ?ServicesCreateAlarmSnooze $alarmSnooze,
         public int $checkIntervalSeconds,
         public ?\DateTimeImmutable $collectorLastResultAt,
         public string $collectorStatus,
@@ -49,6 +50,7 @@ final readonly class ServicesCreate implements Hydratable
     {
         return new static(
             active: Hydrate::bool($data['active'] ?? null),
+            alarmSnooze: isset($data['alarm_snooze']) ? ServicesCreateAlarmSnooze::fromArray(Hydrate::array($data['alarm_snooze'])) : null,
             checkIntervalSeconds: Hydrate::int($data['check_interval_seconds'] ?? null),
             collectorLastResultAt: isset($data['collector_last_result_at']) ? Hydrate::instant($data['collector_last_result_at']) : null,
             collectorStatus: Hydrate::string($data['collector_status'] ?? null),

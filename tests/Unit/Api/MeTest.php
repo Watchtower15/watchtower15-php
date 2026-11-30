@@ -57,6 +57,21 @@ final class MeTest extends TestCase
         self::assertSame(['x' => 1], $me->toArray());
     }
 
+    /** `keyRedactedKey` reads `key.redacted_key`, null from an older backend (WT15-API-00031 merged main's field). */
+    public function testKeyRedactedKeyIsReadAndAbsentFromAnOlderBackendIsNull(): void
+    {
+        $decoded = json_decode(Harness::meBody()->getBody()->getContents(), true);
+        self::assertIsArray($decoded);
+        $answer = $decoded['data'];
+        self::assertIsArray($answer);
+
+        $answer['key']['redacted_key'] = 'ujYo';
+        self::assertSame('ujYo', \WatchTower15\Api\Me::fromData($answer)->keyRedactedKey);
+
+        unset($answer['key']['redacted_key']);
+        self::assertNull(\WatchTower15\Api\Me::fromData($answer)->keyRedactedKey);
+    }
+
     /** `effectiveScopes` reads `key.effective_scopes` and `roles` reads `user.roles`: a service account's, null for a person or an older backend. */
     public function testEffectiveScopesAndRolesAreReadAndAbsentFromAnOlderBackendIsEmpty(): void
     {

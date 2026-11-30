@@ -12,10 +12,13 @@ use WatchTower15\Internal\Hydrate;
 final readonly class ServersSystemServicesItem implements Hydratable
 {
     /**
+     * @param list<ServersSystemServicesItemAlarmsItem> $alarms
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
         public ?string $activeState,
+        public ?string $alarmState,
+        public array $alarms,
         public int|float|null $cpuPercent,
         public ?string $description,
         public ?\DateTimeImmutable $firstSeenAt,
@@ -41,6 +44,8 @@ final readonly class ServersSystemServicesItem implements Hydratable
     {
         return new static(
             activeState: isset($data['active_state']) ? Hydrate::string($data['active_state']) : null,
+            alarmState: isset($data['alarm_state']) ? Hydrate::string($data['alarm_state']) : null,
+            alarms: Hydrate::list($data['alarms'] ?? null, static fn (mixed $row): ServersSystemServicesItemAlarmsItem => ServersSystemServicesItemAlarmsItem::fromArray(Hydrate::array($row))),
             cpuPercent: isset($data['cpu_percent']) ? Hydrate::float($data['cpu_percent']) : null,
             description: isset($data['description']) ? Hydrate::string($data['description']) : null,
             firstSeenAt: isset($data['first_seen_at']) ? Hydrate::instant($data['first_seen_at']) : null,
