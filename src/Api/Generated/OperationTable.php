@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = 'cbb6091a12ea2d152f950d52fa62c96b8a265b5f42c0cf91a83ff9eb3720310d';
+    public const SPEC_SHA256 = '18220f22651dccf9d5f2948542aa66784f578b7891bcb4fabd6ab921be497ed2';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -1809,7 +1809,7 @@ final class OperationTable
             'method' => 'GET',
             'path' => '/servers/{server_uuid}/system-services',
             'pathParams' => ['server_uuid'],
-            'query' => ['include_total', 'limit', 'page', 'per_page'],
+            'query' => ['include_total', 'limit', 'page', 'per_page', 'search'],
             'body' => null,
             'paged' => true,
             'meta' => \WatchTower15\Api\Generated\Models\ServersSystemServicesMeta::class,

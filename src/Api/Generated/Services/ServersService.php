@@ -506,7 +506,7 @@ class ServersService
     /**
      * public.servers.systemServices — GET /servers/{server_uuid}/system-services
      *
-     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersSystemServicesItem>
      */

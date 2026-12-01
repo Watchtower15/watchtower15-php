@@ -41,6 +41,7 @@ final readonly class IncidentsView implements Hydratable
         public string $status,
         public ?string $triggerScanUuid,
         public ?\DateTimeImmutable $triggeredAt,
+        public ?IncidentsViewUnitState $unitState,
         public string $uuid,
         private array $raw = [],
     ) {
@@ -76,6 +77,7 @@ final readonly class IncidentsView implements Hydratable
             status: Hydrate::string($data['status'] ?? null),
             triggerScanUuid: isset($data['trigger_scan_uuid']) ? Hydrate::string($data['trigger_scan_uuid']) : null,
             triggeredAt: isset($data['triggered_at']) ? Hydrate::instant($data['triggered_at']) : null,
+            unitState: isset($data['unit_state']) ? IncidentsViewUnitState::fromArray(Hydrate::array($data['unit_state'])) : null,
             uuid: Hydrate::string($data['uuid'] ?? null),
             raw: $data,
         );

@@ -35,6 +35,7 @@ final readonly class IncidentsListItem implements Hydratable
         public string $severity,
         public string $status,
         public ?\DateTimeImmutable $triggeredAt,
+        public ?IncidentsListItemUnitState $unitState,
         public string $uuid,
         private array $raw = [],
     ) {
@@ -65,6 +66,7 @@ final readonly class IncidentsListItem implements Hydratable
             severity: Hydrate::string($data['severity'] ?? null),
             status: Hydrate::string($data['status'] ?? null),
             triggeredAt: isset($data['triggered_at']) ? Hydrate::instant($data['triggered_at']) : null,
+            unitState: isset($data['unit_state']) ? IncidentsListItemUnitState::fromArray(Hydrate::array($data['unit_state'])) : null,
             uuid: Hydrate::string($data['uuid'] ?? null),
             raw: $data,
         );
