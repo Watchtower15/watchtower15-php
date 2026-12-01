@@ -89,7 +89,7 @@ class DatabasesService
     /**
      * public.databases.collectorHistory — GET /databases/{database_uuid}/collectors/history
      *
-     * @param array{cursor?: string, from?: string, include_total?: bool, limit?: int<1, 100>, period?: string, to?: string} $params
+     * @param array{from?: string, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesCollectorHistoryItem>
      */
@@ -193,7 +193,7 @@ class DatabasesService
     /**
      * public.databases.failovers — GET /databases/{database_uuid}/failovers
      *
-     * @param array{cursor?: string, from?: string, include_total?: bool, limit?: int<1, 100>, period?: string, to?: string} $params
+     * @param array{from?: string, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesFailoversItem>
      */
@@ -208,7 +208,7 @@ class DatabasesService
     /**
      * public.databases.findings — GET /databases/{database_uuid}/findings
      *
-     * @param array{cursor?: string, group?: 'configuration'|'hardening'|'schema'|'workload', include_total?: bool, limit?: int<1, 100>, rule?: 'config.binlog_retention_short'|'config.buffer_pool_small'|'config.connections_headroom'|'config.durability_relaxed'|'config.redo_capacity_low'|'config.table_open_cache_small'|'config.tmp_disk_tables_high'|'hardening.local_infile_on'|'hardening.open_accounts'|'hardening.replica_writable'|'hardening.secure_file_priv_empty'|'hardening.secure_transport_off'|'hardening.tls_certificate_expiring'|'schema.digest_table_full'|'schema.no_primary_key'|'schema.redundant_index'|'schema.row_versions_near_limit'|'schema.unused_index'|'workload.examined_vs_sent'|'workload.full_joins'|'workload.no_index_statements', severity?: 'critical'|'info'|'warning', status?: 'dismissed'|'open'|'resolved'} $params
+     * @param array{group?: 'configuration'|'hardening'|'schema'|'workload', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, rule?: 'config.binlog_retention_short'|'config.buffer_pool_small'|'config.connections_headroom'|'config.durability_relaxed'|'config.redo_capacity_low'|'config.table_open_cache_small'|'config.tmp_disk_tables_high'|'hardening.local_infile_on'|'hardening.open_accounts'|'hardening.replica_writable'|'hardening.secure_file_priv_empty'|'hardening.secure_transport_off'|'hardening.tls_certificate_expiring'|'schema.digest_table_full'|'schema.no_primary_key'|'schema.redundant_index'|'schema.row_versions_near_limit'|'schema.unused_index'|'workload.examined_vs_sent'|'workload.full_joins'|'workload.no_index_statements', severity?: 'critical'|'info'|'warning', status?: 'dismissed'|'open'|'resolved'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesFindingsItem>
      */
@@ -223,7 +223,7 @@ class DatabasesService
     /**
      * public.databases.list — GET /databases
      *
-     * @param array{cursor?: string, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, provider?: list<string>, search?: string, sort?: 'health_status'|'last_received_at'|'name'|'status', status?: list<'active'|'awaiting_collector'|'draft'|'failing'|'paused'|'verifying'>, tag_uuids?: list<non-empty-string>} $params
+     * @param array{direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, provider?: list<string>, search?: string, sort?: 'health_status'|'last_received_at'|'name'|'status', status?: list<'active'|'awaiting_collector'|'draft'|'failing'|'paused'|'verifying'>, tag_uuids?: list<non-empty-string>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesListItem>
      */
@@ -358,7 +358,7 @@ class DatabasesService
     /**
      * public.databases.schemaChanges — GET /databases/{database_uuid}/schema-changes
      *
-     * @param array{action?: 'altered'|'created'|'dropped'|'renamed', cursor?: string, from?: string, include_total?: bool, kind?: 'routine'|'table'|'view', limit?: int<1, 100>, period?: string, schema_key?: string, to?: string} $params
+     * @param array{action?: 'altered'|'created'|'dropped'|'renamed', from?: string, include_total?: bool, kind?: 'routine'|'table'|'view', limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, schema_key?: string, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesSchemaChangesItem>
      */

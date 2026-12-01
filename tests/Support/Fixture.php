@@ -38,7 +38,7 @@ final class Fixture
      * The fixture's answer with the first element of `data` (a list) or `data` itself (an object) changed.
      *
      * @param array<string, mixed> $change
-     * @param array<string, mixed> $envelope top-level keys to set (`next_cursor`, `total`, `meta`)
+     * @param array<string, mixed> $envelope top-level keys to set (`current_page`, `per_page`, `last_page` or `next_cursor`, `total`, `meta`)
      * @param array<string, string> $headers
      */
     public static function answer(string $operation, array $change = [], array $envelope = [], int $status = 200, array $headers = []): Response
@@ -55,14 +55,48 @@ final class Fixture
         return self::response($envelope + $body, $status, $headers);
     }
 
-    /** A list answer whose rows carry the given uuids. @param list<string> $uuids @param array<string, string> $headers */
-    public static function page(string $operation, array $uuids, ?string $next, array $headers = []): Response
+    /**
+     * A page list's answer (plan WT15-API-00031 D6) whose rows carry the given uuids: `current_page`, `per_page`, `last_page` and `total`.
+     *
+     * @param list<string> $uuids
+     * @param array<string, string> $headers
+     */
+    public static function page(string $operation, array $uuids, int $currentPage = 1, int $lastPage = 1, array $headers = [], int $perPage = 2, ?int $total = null): Response
+    {
+        $body = self::rows($operation, $uuids);
+        unset($body['next_cursor']);
+        $body = ['data' => $body['data'], 'current_page' => $currentPage, 'per_page' => $perPage, 'last_page' => $lastPage, 'total' => $total ?? count($uuids)] + $body;
+
+        return self::response($body, 200, $headers);
+    }
+
+    /**
+     * A time list's answer (log search) whose rows carry the given uuids: `next_cursor` set, `total` null.
+     *
+     * @param list<string> $uuids
+     * @param array<string, string> $headers
+     */
+    public static function cursorPage(string $operation, array $uuids, ?string $next, array $headers = []): Response
+    {
+        $body = self::rows($operation, $uuids);
+        $body['next_cursor'] = $next;
+        $body['total'] = null;
+
+        return self::response($body, 200, $headers);
+    }
+
+    /**
+     * The fixture's answer with one row per uuid, each a copy of its first row.
+     *
+     * @param list<string> $uuids
+     * @return array<string, mixed>
+     */
+    private static function rows(string $operation, array $uuids): array
     {
         $body = self::load($operation);
         $row = is_array($body['data'] ?? null) && isset($body['data'][0]) && is_array($body['data'][0]) ? $body['data'][0] : [];
         $body['data'] = array_map(static fn (string $uuid): array => ['uuid' => $uuid] + $row, $uuids);
-        $body['next_cursor'] = $next;
 
-        return self::response($body, 200, $headers);
+        return $body;
     }
 }

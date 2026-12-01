@@ -53,7 +53,7 @@ class AlarmsService
     /**
      * public.alarms.list — GET /alarms
      *
-     * @param array{cursor?: string, entity_type: 'custom_metric'|'database_instance'|'domain'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', entity_uuid: non-empty-string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{entity_type: 'custom_metric'|'database_instance'|'domain'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', entity_uuid: non-empty-string, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<AlarmsListItem>
      */

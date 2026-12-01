@@ -86,7 +86,7 @@ class LogsService
     /**
      * public.logs.search — GET /logs
      *
-     * @param array{cursor?: string, exclude?: list<string>, exclude_regex?: list<string>, exclude_words?: list<string>, from?: string, http_statuses?: list<string>, identifiers?: list<string>, include?: list<string>, include_regex?: list<string>, include_words?: list<string>, levels?: list<'alert'|'critical'|'debug'|'emergency'|'error'|'info'|'notice'|'unknown'|'warning'>, limit?: int<1, 2000>, match?: 'all'|'any', period?: string, search?: string, search_case?: 'insensitive'|'sensitive', search_mode?: 'regex'|'substring', source_uuids?: list<non-empty-string>, streams?: list<string>, tag_uuids?: list<non-empty-string>, to?: string, units?: list<string>} $params
+     * @param array{cursor?: string, exclude?: list<string>, exclude_regex?: list<string>, exclude_words?: list<string>, from?: string, http_statuses?: list<string>, identifiers?: list<string>, include?: list<string>, include_regex?: list<string>, include_words?: list<string>, levels?: list<'alert'|'critical'|'debug'|'emergency'|'error'|'info'|'notice'|'unknown'|'warning'>, limit?: int<1, 2000>, match?: 'all'|'any', per_page?: int<1, 2000>, period?: string, search?: string, search_case?: 'insensitive'|'sensitive', search_mode?: 'regex'|'substring', source_uuids?: list<non-empty-string>, streams?: list<string>, tag_uuids?: list<non-empty-string>, to?: string, units?: list<string>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<LogsSearchItem>
      */

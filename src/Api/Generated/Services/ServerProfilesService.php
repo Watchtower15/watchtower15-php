@@ -32,7 +32,7 @@ class ServerProfilesService
     /**
      * public.serverProfiles.alarmTemplates — GET /server-profiles/{server_profile_uuid}/alarm-templates
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServerProfilesAlarmTemplatesItem>
      */
@@ -165,7 +165,7 @@ class ServerProfilesService
     /**
      * public.serverProfiles.list — GET /server-profiles
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, os?: 'linux'|'windows'} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, os?: 'linux'|'windows', page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServerProfilesListItem>
      */

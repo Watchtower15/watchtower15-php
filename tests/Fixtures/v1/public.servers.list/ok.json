@@ -29,6 +29,8 @@
       "alarm_snoozed_until": null
     }
   ],
-  "next_cursor": null,
+  "current_page": 1,
+  "per_page": 25,
+  "last_page": 1,
   "total": 1
 }

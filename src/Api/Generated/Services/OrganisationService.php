@@ -6,14 +6,32 @@ declare(strict_types=1);
 
 namespace WatchTower15\Api\Generated\Services;
 
+use WatchTower15\Api\Generated\Models\OrganisationAlarmsItem;
+use WatchTower15\Api\Generated\Models\OrganisationAlarmsMeta;
 use WatchTower15\Api\Generated\Models\OrganisationView;
 use WatchTower15\Api\Operations;
+use WatchTower15\Api\Page;
 use WatchTower15\Http\RequestOptions;
 
 class OrganisationService
 {
     public function __construct(protected readonly Operations $operations)
     {
+    }
+
+    /**
+     * public.organisation.alarms — GET /organisation/alarms
+     *
+     * @param array{active?: bool, entity_type?: 'custom_metric'|'database_instance'|'domain'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, policy_uuid?: non-empty-string, rule_slug?: list<string>, server_uuid?: non-empty-string, state?: list<'critical'|'inactive'|'ok'|'warning'>} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return Page<OrganisationAlarmsItem>
+     */
+    public function alarms(array $params = [], RequestOptions|array|null $options = null): Page
+    {
+        /** @var Page<OrganisationAlarmsItem> $page */
+        $page = $this->operations->page('public.organisation.alarms', [], $params, $options);
+
+        return $page;
     }
 
     /**

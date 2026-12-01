@@ -21,6 +21,7 @@ final readonly class CustomMetricsSamples implements Hydratable
         public ?string $nextCursor,
         public ?string $reason,
         public array $samples,
+        public ?int $total,
         public CustomMetricsSamplesWindow $window,
         private array $raw = [],
     ) {
@@ -37,6 +38,7 @@ final readonly class CustomMetricsSamples implements Hydratable
             nextCursor: isset($data['next_cursor']) ? Hydrate::string($data['next_cursor']) : null,
             reason: isset($data['reason']) ? Hydrate::string($data['reason']) : null,
             samples: Hydrate::points($data['samples'] ?? null),
+            total: isset($data['total']) ? Hydrate::int($data['total']) : null,
             window: CustomMetricsSamplesWindow::fromArray(Hydrate::array($data['window'] ?? null)),
             raw: $data,
         );

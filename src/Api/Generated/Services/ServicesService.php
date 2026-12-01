@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace WatchTower15\Api\Generated\Services;
 
+use WatchTower15\Api\Generated\Models\ServicesAlarmSnoozeSet;
 use WatchTower15\Api\Generated\Models\ServicesCollectorPreview;
 use WatchTower15\Api\Generated\Models\ServicesCollectors;
 use WatchTower15\Api\Generated\Models\ServicesCreate;
@@ -114,6 +115,20 @@ class ServicesService
     }
 
     /**
+     * public.services.endAlarmSnooze — DELETE /services/{service_uuid}/alarm-snooze
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return null
+     */
+    public function endAlarmSnooze(string $serviceUuid, array $params = [], RequestOptions|array|null $options = null): null
+    {
+        $this->operations->call('public.services.endAlarmSnooze', ['service_uuid' => $serviceUuid], $params, $options);
+
+        return null;
+    }
+
+    /**
      * public.services.import — POST /services/import
      *
      * @param array{operation?: string|null, source: 'curl'|'openapi', source_text: string, url?: string} $params
@@ -131,7 +146,7 @@ class ServicesService
     /**
      * public.services.list — GET /services
      *
-     * @param array{cursor?: string, direction?: 'asc'|'desc', include_total?: bool, limit?: int<1, 100>, search?: string, sort?: 'health'|'last_scan'|'name'|'response_time', tag_uuids?: list<non-empty-string>} $params
+     * @param array{direction?: 'asc'|'desc', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, sort?: 'health'|'last_scan'|'name'|'response_time', tag_uuids?: list<non-empty-string>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServicesListItem>
      */
@@ -222,7 +237,7 @@ class ServicesService
     /**
      * public.services.runsList — GET /services/{service_uuid}/runs
      *
-     * @param array{collector_uuid?: string, cursor?: string, failed_step_uuid?: string, from?: string, limit?: int<1, 100>, period?: string, status?: list<'budget_exceeded'|'failed'|'passed'|'refused'>, to?: string} $params
+     * @param array{collector_uuid?: string, cursor?: string, failed_step_uuid?: string, from?: string, limit?: int<1, 100>, per_page?: int<1, 100>, period?: string, status?: list<'budget_exceeded'|'failed'|'passed'|'refused'>, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServicesRunsListItem>
      */
@@ -252,7 +267,7 @@ class ServicesService
     /**
      * public.services.scans — GET /services/{service_uuid}/scans
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, type: 'reachability'|'response'} $params
+     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, per_page?: int<1, 100>, type: 'reachability'|'response'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServicesScansItem>
      */
@@ -262,6 +277,21 @@ class ServicesService
         $page = $this->operations->page('public.services.scans', ['service_uuid' => $serviceUuid], $params, $options);
 
         return $page;
+    }
+
+    /**
+     * public.services.setAlarmSnooze — PUT /services/{service_uuid}/alarm-snooze
+     *
+     * @param array{duration: int<1, 43200>, reason?: string|null, unit: 'days'|'hours'|'minutes'} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return ServicesAlarmSnoozeSet
+     */
+    public function setAlarmSnooze(string $serviceUuid, array $params, RequestOptions|array|null $options = null): ServicesAlarmSnoozeSet
+    {
+        $result = $this->operations->call('public.services.setAlarmSnooze', ['service_uuid' => $serviceUuid], $params, $options);
+        assert($result instanceof ServicesAlarmSnoozeSet);
+
+        return $result;
     }
 
     /**
@@ -358,7 +388,7 @@ class ServicesService
     /**
      * public.services.versions — GET /services/{service_uuid}/versions
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServicesVersionsItem>
      */

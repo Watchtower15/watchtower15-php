@@ -34,6 +34,8 @@ final readonly class Me
         public array $effectiveScopes = [],
         /** A service account's roles, which set what its keys may use; null for a person or from a backend that does not say. */
         public ?array $roles = null,
+        /** Four characters of the key kept to tell keys apart (`key.redacted_key`); null from a backend that does not say. */
+        public ?string $keyRedactedKey = null,
     ) {
     }
 
@@ -87,6 +89,7 @@ final readonly class Me
             is_string($user['account_type'] ?? null) ? $user['account_type'] : null,
             $effective,
             $roles,
+            is_string($key['redacted_key'] ?? null) ? $key['redacted_key'] : null,
         );
     }
 

@@ -102,24 +102,34 @@ final class Operations
         }
         $metaClass = $row['meta'];
         $meta = $metaClass !== null && is_array($body['meta'] ?? null) ? $metaClass::fromArray(Hydrate::array($body['meta'])) : null;
+        // Plan WT15-API-00031 D8: a page list answers `current_page`, `per_page`, `last_page` (the next page is asked for by `page`);
+        // a time list answers `next_cursor` (sent back as `cursor`). Whichever the answer carries is followed.
         $cursor = $body['next_cursor'] ?? null;
+        $int = static fn (mixed $value): ?int => is_int($value) ? $value : null;
         $info = $this->sender->lastResponse();
 
         return new Page(
             $items,
             is_string($cursor) && $cursor !== '' ? $cursor : null,
             $meta,
-            is_int($body['total'] ?? null) ? $body['total'] : null,
+            $int($body['total'] ?? null),
             $info,
-            function (string $next) use ($operation, $pathValues, $params, $resolved): Page {
+            function (string|int $next) use ($operation, $pathValues, $params, $resolved): Page {
                 $again = $params;
-                $again['cursor'] = $next;
+                if (is_int($next)) {
+                    $again['page'] = $next;
+                } else {
+                    $again['cursor'] = $next;
+                }
 
                 return $this->page($operation, $pathValues, $again, $resolved);
             },
             function () use ($operation, $info, $resolved): void {
                 $this->pace($operation, $info, $resolved);
             },
+            $int($body['current_page'] ?? null),
+            $int($body['per_page'] ?? null),
+            $int($body['last_page'] ?? null),
         );
     }
 
