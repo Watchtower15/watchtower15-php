@@ -20,6 +20,7 @@ final readonly class ServersUpdate implements Hydratable
     public function __construct(
         public bool $active,
         public ServersUpdateAgent $agent,
+        public ?ServersUpdateAlarmSnooze $alarmSnooze,
         public ServersUpdateAlarmSummary $alarmSummary,
         public ?\DateTimeImmutable $archivedAt,
         public ?\DateTimeImmutable $bootedAt,
@@ -64,6 +65,7 @@ final readonly class ServersUpdate implements Hydratable
         return new static(
             active: Hydrate::bool($data['active'] ?? null),
             agent: ServersUpdateAgent::fromArray(Hydrate::array($data['agent'] ?? null)),
+            alarmSnooze: isset($data['alarm_snooze']) ? ServersUpdateAlarmSnooze::fromArray(Hydrate::array($data['alarm_snooze'])) : null,
             alarmSummary: ServersUpdateAlarmSummary::fromArray(Hydrate::array($data['alarm_summary'] ?? null)),
             archivedAt: isset($data['archived_at']) ? Hydrate::instant($data['archived_at']) : null,
             bootedAt: isset($data['booted_at']) ? Hydrate::instant($data['booted_at']) : null,

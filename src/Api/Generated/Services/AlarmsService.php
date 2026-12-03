@@ -24,7 +24,7 @@ class AlarmsService
     /**
      * public.alarms.create — POST /alarms
      *
-     * @param array{active?: bool, aggregation?: 'avg'|'count'|'last'|'max'|'min'|'sum'|null, alarm_policy_uuids?: list<non-empty-string>, comparison_operator?: 'eq'|'gt'|'gte'|'lt'|'lte'|null, critical_consecutive_failures_count?: int<1, 100>|null, critical_threshold?: float|int|null, critical_window_minutes?: int<1, 43200>|null, entity_type: 'custom_metric'|'database_instance'|'domain'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', entity_uuid: non-empty-string, name?: string|null, notify_on_acknowledge?: bool|null, notify_on_resolve?: bool|null, rule_slug: string, warning_consecutive_failures_count?: int<1, 100>|null, warning_threshold?: float|int|null, warning_window_minutes?: int<1, 43200>|null} $params
+     * @param array{active?: bool, aggregation?: 'avg'|'count'|'last'|'max'|'min'|'sum'|null, alarm_policy_uuids?: list<non-empty-string>, comparison_operator?: 'eq'|'gt'|'gte'|'lt'|'lte'|null, critical_consecutive_failures_count?: int<1, 100>|null, critical_threshold?: float|int|null, critical_window_minutes?: int<1, 43200>|null, entity_type: 'custom_metric'|'database_instance'|'database_pooler'|'domain'|'log_alarm'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', entity_uuid: non-empty-string, name?: string|null, notify_on_acknowledge?: bool|null, notify_on_resolve?: bool|null, rule_slug: string, warning_consecutive_failures_count?: int<1, 100>|null, warning_threshold?: float|int|null, warning_window_minutes?: int<1, 43200>|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return AlarmsCreate
      */
@@ -53,7 +53,7 @@ class AlarmsService
     /**
      * public.alarms.list — GET /alarms
      *
-     * @param array{cursor?: string, entity_type: 'custom_metric'|'database_instance'|'domain'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', entity_uuid: non-empty-string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{entity_type: 'custom_metric'|'database_instance'|'database_pooler'|'domain'|'log_alarm'|'log_source'|'server'|'server_port'|'server_system_service'|'server_volume'|'service', entity_uuid: non-empty-string, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<AlarmsListItem>
      */

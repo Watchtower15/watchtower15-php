@@ -28,7 +28,7 @@ use WatchTower15\Testing\MockTransport;
 use WatchTower15\Tests\Support\Fixture;
 use WatchTower15\Tests\Support\Harness;
 
-/** R1–R14 (plan WT15-SDK-00007 §9.2). R15 is in FakeClientSurfaceTest. */
+/** R1–R14 (plan WT15-SDK-00007 §9.2); R3b and R3c, the two paging forms (plan WT15-API-00031 D8). R15 is in FakeClientSurfaceTest. */
 final class OperationsTest extends TestCase
 {
     private const U = Fixture::UUID;
@@ -42,23 +42,28 @@ final class OperationsTest extends TestCase
         $h = new Harness();
         $h->transport->append(Fixture::answer('public.servers.list', [], ['total' => 3]));
 
-        $page = $h->client->servers->list(['health' => ['critical', 'warning'], 'include_total' => true, 'limit' => 100]);
+        $page = $h->client->servers->list(['health' => ['critical', 'warning'], 'include_total' => true, 'per_page' => 100]);
 
         $request = $h->transport->requests()[0];
         self::assertSame('GET', $request->method);
         // The URI object writes the brackets as %5B%5D, the same bytes the backend reads as `health[]`.
-        self::assertSame(self::BASE . '/servers?health[]=critical&health[]=warning&include_total=1&limit=100', rawurldecode($request->uri));
+        self::assertSame(self::BASE . '/servers?health[]=critical&health[]=warning&include_total=1&per_page=100', rawurldecode($request->uri));
         self::assertInstanceOf(Page::class, $page);
         self::assertContainsOnlyInstancesOf(ServersListItem::class, $page->data);
         self::assertSame(3, $page->total);
+        // A page list (plan WT15-API-00031 D6): the page fields, no cursor.
+        self::assertSame(1, $page->currentPage);
+        self::assertSame(25, $page->perPage);
+        self::assertSame(1, $page->lastPage);
         self::assertNull($page->nextCursor);
+        self::assertFalse($page->hasMore());
         self::assertSame(200, $page->response?->statusCode);
     }
 
     public function testR2UnknownFieldsAndValuesAreKeptAndNeverRefused(): void
     {
         $h = new Harness();
-        $h->transport->append(MockTransport::json(['data' => [['health_status' => 'brand_new', 'extra_field' => ['x' => 1]] + Fixture::load('public.servers.list')['data'][0]], 'next_cursor' => null]));
+        $h->transport->append(MockTransport::json(['data' => [['health_status' => 'brand_new', 'extra_field' => ['x' => 1]] + Fixture::load('public.servers.list')['data'][0]], 'current_page' => 1, 'per_page' => 25, 'last_page' => 1, 'total' => 1]));
 
         $item = $h->client->servers->list()->data[0];
 
@@ -68,12 +73,12 @@ final class OperationsTest extends TestCase
         self::assertSame('2027-01-01T00:00:00+00:00', $item->agentLastSeenAt?->format('c'), 'an instant is a UTC DateTimeImmutable');
     }
 
-    public function testR3AutoPagingFetchesLazilyWithTheSameFiltersPlusTheCursor(): void
+    public function testR3AutoPagingFetchesLazilyWithTheSameFiltersPlusTheNextPage(): void
     {
         $h = new Harness();
-        $h->transport->append(Fixture::page('public.servers.list', ['a1', 'a2'], 'c1'), Fixture::page('public.servers.list', ['b1', 'b2'], 'c2'), Fixture::page('public.servers.list', ['c1'], null));
+        $h->transport->append(Fixture::page('public.servers.list', ['a1', 'a2'], 1, 3), Fixture::page('public.servers.list', ['b1', 'b2'], 2, 3), Fixture::page('public.servers.list', ['c1'], 3, 3));
 
-        $items = $h->client->servers->list(['limit' => 2, 'search' => 'web'])->autoPaging();
+        $items = $h->client->servers->list(['per_page' => 2, 'search' => 'web'])->autoPaging();
         self::assertCount(1, $h->transport->requests(), 'the first page is fetched by list()');
         self::assertSame('a1', $items->current()->uuid);
         self::assertCount(1, $h->transport->requests(), 'no call before an item beyond the first page is asked for');
@@ -86,10 +91,57 @@ final class OperationsTest extends TestCase
         self::assertSame(['a1', 'a2', 'b1', 'b2', 'c1'], $uuids);
         $uris = array_map(static fn ($r): string => $r->uri, $h->transport->requests());
         self::assertSame([
-            self::BASE . '/servers?limit=2&search=web',
-            self::BASE . '/servers?cursor=c1&limit=2&search=web',
-            self::BASE . '/servers?cursor=c2&limit=2&search=web',
-        ], $uris);
+            self::BASE . '/servers?per_page=2&search=web',
+            self::BASE . '/servers?page=2&per_page=2&search=web',
+            self::BASE . '/servers?page=3&per_page=2&search=web',
+        ], $uris, 'a page list is followed by `page` to `last_page`, the same filters each time');
+    }
+
+    public function testR3bATimeListAutoPagesLazilyWithTheSameFiltersPlusTheCursor(): void
+    {
+        $h = new Harness();
+        $h->transport->append(Fixture::cursorPage('public.logs.search', ['a1', 'a2'], 'c1'), Fixture::cursorPage('public.logs.search', ['b1', 'b2'], 'c2'), Fixture::cursorPage('public.logs.search', ['c1'], null));
+
+        $first = $h->client->logs->search(['per_page' => 2, 'period' => '1h']);
+        self::assertSame('c1', $first->nextCursor);
+        self::assertNull($first->total, 'log search is not counted');
+        self::assertNull($first->currentPage);
+        self::assertNull($first->lastPage);
+        self::assertTrue($first->hasMore());
+
+        $items = $first->autoPaging();
+        self::assertSame('a1', $items->current()->uuid);
+        self::assertCount(1, $h->transport->requests(), 'no call before an item beyond the first page is asked for');
+        $uuids = [];
+        foreach ($items as $item) {
+            $uuids[] = $item->uuid;
+        }
+
+        self::assertSame(['a1', 'a2', 'b1', 'b2', 'c1'], $uuids);
+        self::assertSame([
+            self::BASE . '/logs?per_page=2&period=1h',
+            self::BASE . '/logs?cursor=c1&per_page=2&period=1h',
+            self::BASE . '/logs?cursor=c2&per_page=2&period=1h',
+        ], array_map(static fn ($r): string => $r->uri, $h->transport->requests()));
+    }
+
+    public function testR3cAnEmptyPageListIsOneCallAndALastPageHasNoMore(): void
+    {
+        $h = new Harness();
+        $h->transport->append(Fixture::page('public.servers.list', [], 1, 1, [], 25, 0));
+        $page = $h->client->servers->list();
+        self::assertSame([], iterator_to_array($page->autoPaging(), false));
+        self::assertFalse($page->hasMore());
+        self::assertSame([1, 25, 1, 0], [$page->currentPage, $page->perPage, $page->lastPage, $page->total]);
+        self::assertCount(1, $h->transport->requests());
+
+        // The last of two pages: nothing more is asked for.
+        $h = new Harness();
+        $h->transport->append(Fixture::page('public.servers.list', ['b'], 2, 2));
+        $last = $h->client->servers->list(['page' => 2]);
+        self::assertFalse($last->hasMore());
+        self::assertSame(['b'], array_map(static fn ($i): string => $i->uuid, iterator_to_array($last->autoPaging(), false)));
+        self::assertCount(1, $h->transport->requests());
     }
 
     public function testR4PacingWaitsForAResetThatIsCloseAndThrowsForOneThatIsNot(): void
@@ -97,7 +149,7 @@ final class OperationsTest extends TestCase
         // A reset 20 s away: slept on the fake sleeper, then the next page is fetched.
         $h = new Harness();
         $limited = static fn (int $seconds): array => ['X-RateLimit-Limit' => '60', 'X-RateLimit-Remaining' => '0', 'X-RateLimit-Reset' => (string) ($h->clock->now->getTimestamp() + $seconds)];
-        $h->transport->append(Fixture::page('public.servers.list', ['a'], 'c1', $limited(20)), Fixture::page('public.servers.list', ['b'], null));
+        $h->transport->append(Fixture::page('public.servers.list', ['a'], 1, 2, $limited(20)), Fixture::page('public.servers.list', ['b'], 2, 2));
         $uuids = array_map(static fn ($i): string => $i->uuid, iterator_to_array($h->client->servers->list()->autoPaging(), false));
         self::assertSame(['a', 'b'], $uuids);
         self::assertSame([20.0], $h->sleeper->waits);
@@ -106,7 +158,7 @@ final class OperationsTest extends TestCase
         // 90 s away: RateLimitException with the seconds to the reset, nothing sent.
         $h = new Harness();
         $limited = static fn (int $seconds): array => ['X-RateLimit-Limit' => '60', 'X-RateLimit-Remaining' => '0', 'X-RateLimit-Reset' => (string) ($h->clock->now->getTimestamp() + $seconds)];
-        $h->transport->append(Fixture::page('public.servers.list', ['a'], 'c1', $limited(90)), Fixture::page('public.servers.list', ['b'], null));
+        $h->transport->append(Fixture::page('public.servers.list', ['a'], 1, 2, $limited(90)), Fixture::page('public.servers.list', ['b'], 2, 2));
         try {
             iterator_to_array($h->client->servers->list()->autoPaging());
             self::fail('expected a RateLimitException');
@@ -121,7 +173,7 @@ final class OperationsTest extends TestCase
         // 20 s away with a 10 s cap on this call: it throws too.
         $h = new Harness();
         $limited = static fn (int $seconds): array => ['X-RateLimit-Limit' => '60', 'X-RateLimit-Remaining' => '0', 'X-RateLimit-Reset' => (string) ($h->clock->now->getTimestamp() + $seconds)];
-        $h->transport->append(Fixture::page('public.servers.list', ['a'], 'c1', $limited(20)));
+        $h->transport->append(Fixture::page('public.servers.list', ['a'], 1, 2, $limited(20)));
         $this->expectException(RateLimitException::class);
         iterator_to_array($h->client->servers->list([], ['max_retry_wait' => 10])->autoPaging());
     }
@@ -256,7 +308,7 @@ final class OperationsTest extends TestCase
     public function testR9RequestRunsAnyOperationWithTheSamePolicies(): void
     {
         $h = new Harness();
-        $h->transport->append(Fixture::response(['data' => [['port' => 22]], 'next_cursor' => null, 'total' => 1]));
+        $h->transport->append(Fixture::response(['data' => [['port' => 22]], 'current_page' => 1, 'per_page' => 5, 'last_page' => 1, 'total' => 1]));
         $envelope = $h->client->request('GET', '/servers/{server_uuid}/ports', ['server_uuid' => self::U, 'limit' => 5]);
         self::assertSame(self::BASE . '/servers/' . self::U . '/ports?limit=5', $h->transport->requests()[0]->uri);
         self::assertSame([['port' => 22]], $envelope['data']);
@@ -528,6 +580,7 @@ final class OperationsTest extends TestCase
             $body = Fixture::load('public.logs.search');
             $body['data'] = [['message' => $line] + $body['data'][0]];
             $body['next_cursor'] = $cursor;
+            $body['total'] = null;
 
             return Fixture::response($body);
         };

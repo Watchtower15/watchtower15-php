@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace WatchTower15\Api\Generated\Services;
 
+use WatchTower15\Api\Generated\Models\ServerProfilesAlarmSnoozeSet;
 use WatchTower15\Api\Generated\Models\ServerProfilesAlarmTemplatesItem;
 use WatchTower15\Api\Generated\Models\ServerProfilesAlarmTemplatesMeta;
 use WatchTower15\Api\Generated\Models\ServerProfilesCreate;
@@ -31,7 +32,7 @@ class ServerProfilesService
     /**
      * public.serverProfiles.alarmTemplates — GET /server-profiles/{server_profile_uuid}/alarm-templates
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServerProfilesAlarmTemplatesItem>
      */
@@ -132,6 +133,20 @@ class ServerProfilesService
     }
 
     /**
+     * public.serverProfiles.endAlarmSnooze — DELETE /server-profiles/{server_profile_uuid}/alarm-snooze
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return null
+     */
+    public function endAlarmSnooze(string $serverProfileUuid, array $params = [], RequestOptions|array|null $options = null): null
+    {
+        $this->operations->call('public.serverProfiles.endAlarmSnooze', ['server_profile_uuid' => $serverProfileUuid], $params, $options);
+
+        return null;
+    }
+
+    /**
      * public.serverProfiles.indicatorPolicies — GET /server-profiles/{server_profile_uuid}/indicator-policies
      *
      * @param array{} $params
@@ -150,7 +165,7 @@ class ServerProfilesService
     /**
      * public.serverProfiles.list — GET /server-profiles
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, os?: 'linux'|'windows'} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, os?: 'linux'|'windows', page?: int<1, 2147483647>, per_page?: int<1, 100>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServerProfilesListItem>
      */
@@ -188,6 +203,21 @@ class ServerProfilesService
     {
         $result = $this->operations->call('public.serverProfiles.propagateAlarmTemplates', ['server_profile_uuid' => $serverProfileUuid], $params, $options);
         assert($result instanceof ServerProfilesPropagateAlarmTemplates);
+
+        return $result;
+    }
+
+    /**
+     * public.serverProfiles.setAlarmSnooze — PUT /server-profiles/{server_profile_uuid}/alarm-snooze
+     *
+     * @param array{duration: int<1, 43200>, reason?: string|null, unit: 'days'|'hours'|'minutes'} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return ServerProfilesAlarmSnoozeSet
+     */
+    public function setAlarmSnooze(string $serverProfileUuid, array $params, RequestOptions|array|null $options = null): ServerProfilesAlarmSnoozeSet
+    {
+        $result = $this->operations->call('public.serverProfiles.setAlarmSnooze', ['server_profile_uuid' => $serverProfileUuid], $params, $options);
+        assert($result instanceof ServerProfilesAlarmSnoozeSet);
 
         return $result;
     }

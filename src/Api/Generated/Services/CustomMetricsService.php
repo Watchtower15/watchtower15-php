@@ -86,7 +86,7 @@ class CustomMetricsService
     /**
      * public.customMetrics.list — GET /custom-metrics
      *
-     * @param array{cursor?: string, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, metric_source_uuids?: list<non-empty-string>, metric_type?: list<'count'|'level'>, search?: string, sort?: 'health_status'|'last_received_at'|'metric_key'|'name', tag_uuids?: list<non-empty-string>} $params
+     * @param array{direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, metric_source_uuids?: list<non-empty-string>, metric_type?: list<'count'|'level'>, page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, sort?: 'health_status'|'last_received_at'|'metric_key'|'name', tag_uuids?: list<non-empty-string>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<CustomMetricsListItem>
      */
@@ -116,7 +116,7 @@ class CustomMetricsService
     /**
      * public.customMetrics.samples — GET /custom-metrics/{custom_metric_uuid}/samples
      *
-     * @param array{cursor?: string, from?: string, limit?: int<1, 10000>, period?: string, to?: string} $params
+     * @param array{cursor?: string, from?: string, limit?: int<1, 10000>, per_page?: int<1, 10000>, period?: string, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return CustomMetricsSamples
      */

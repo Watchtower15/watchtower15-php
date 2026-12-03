@@ -52,7 +52,7 @@ class TagsService
     /**
      * public.tags.list — GET /tags
      *
-     * @param array{cursor?: string, include_total?: bool, limit?: int<1, 100>, service_type?: 'custom_metric'|'database_instance'|'domain'|'log_source'|'none'|'server'|'service'} $params
+     * @param array{include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, service_type?: 'custom_metric'|'database_instance'|'domain'|'log_source'|'none'|'server'|'service'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<TagsListItem>
      */

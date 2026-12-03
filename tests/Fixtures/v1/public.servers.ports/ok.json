@@ -21,7 +21,9 @@
       "retired_at": 1798761600000
     }
   ],
-  "next_cursor": null,
+  "current_page": 1,
+  "per_page": 25,
+  "last_page": 1,
   "total": 1,
   "meta": {
     "reported_at": 1798761600000,

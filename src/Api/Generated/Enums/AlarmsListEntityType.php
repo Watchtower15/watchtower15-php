@@ -11,7 +11,9 @@ enum AlarmsListEntityType: string
 {
     case CustomMetric = 'custom_metric';
     case DatabaseInstance = 'database_instance';
+    case DatabasePooler = 'database_pooler';
     case Domain = 'domain';
+    case LogAlarm = 'log_alarm';
     case LogSource = 'log_source';
     case Server = 'server';
     case ServerPort = 'server_port';

@@ -20,6 +20,7 @@ final readonly class ServerProfilesView implements Hydratable
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
+        public ?ServerProfilesViewAlarmSnooze $alarmSnooze,
         public ?string $description,
         public array $logFiles,
         public array $logFolders,
@@ -47,6 +48,7 @@ final readonly class ServerProfilesView implements Hydratable
     public static function fromArray(array $data): static
     {
         return new static(
+            alarmSnooze: isset($data['alarm_snooze']) ? ServerProfilesViewAlarmSnooze::fromArray(Hydrate::array($data['alarm_snooze'])) : null,
             description: isset($data['description']) ? Hydrate::string($data['description']) : null,
             logFiles: Hydrate::list($data['log_files'] ?? null, static fn (mixed $row): ServerProfilesViewLogFilesItem => ServerProfilesViewLogFilesItem::fromArray(Hydrate::array($row))),
             logFolders: Hydrate::list($data['log_folders'] ?? null, static fn (mixed $row): ServerProfilesViewLogFoldersItem => ServerProfilesViewLogFoldersItem::fromArray(Hydrate::array($row))),

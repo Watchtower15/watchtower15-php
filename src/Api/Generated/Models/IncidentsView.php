@@ -25,6 +25,7 @@ final readonly class IncidentsView implements Hydratable
         public IncidentsViewEntity $entity,
         public string $message,
         public mixed $metricName,
+        public ?\DateTimeImmutable $notificationHeldAt,
         public ?\DateTimeImmutable $notificationSentAt,
         public array $notifications,
         public ?IncidentsViewParentEntity $parentEntity,
@@ -40,6 +41,7 @@ final readonly class IncidentsView implements Hydratable
         public string $status,
         public ?string $triggerScanUuid,
         public ?\DateTimeImmutable $triggeredAt,
+        public ?IncidentsViewUnitState $unitState,
         public string $uuid,
         private array $raw = [],
     ) {
@@ -59,6 +61,7 @@ final readonly class IncidentsView implements Hydratable
             entity: IncidentsViewEntity::fromArray(Hydrate::array($data['entity'] ?? null)),
             message: Hydrate::string($data['message'] ?? null),
             metricName: $data['metric_name'] ?? null,
+            notificationHeldAt: isset($data['notification_held_at']) ? Hydrate::instant($data['notification_held_at']) : null,
             notificationSentAt: isset($data['notification_sent_at']) ? Hydrate::instant($data['notification_sent_at']) : null,
             notifications: Hydrate::list($data['notifications'] ?? null, static fn (mixed $row): IncidentsViewNotificationsItem => IncidentsViewNotificationsItem::fromArray(Hydrate::array($row))),
             parentEntity: isset($data['parent_entity']) ? IncidentsViewParentEntity::fromArray(Hydrate::array($data['parent_entity'])) : null,
@@ -74,6 +77,7 @@ final readonly class IncidentsView implements Hydratable
             status: Hydrate::string($data['status'] ?? null),
             triggerScanUuid: isset($data['trigger_scan_uuid']) ? Hydrate::string($data['trigger_scan_uuid']) : null,
             triggeredAt: isset($data['triggered_at']) ? Hydrate::instant($data['triggered_at']) : null,
+            unitState: isset($data['unit_state']) ? IncidentsViewUnitState::fromArray(Hydrate::array($data['unit_state'])) : null,
             uuid: Hydrate::string($data['uuid'] ?? null),
             raw: $data,
         );

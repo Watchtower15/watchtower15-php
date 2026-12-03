@@ -199,7 +199,8 @@ class Client
      * GET, POST, PUT, PATCH or DELETE; `$path` is relative to `/v1` (`/servers/{server_uuid}/ports`), its `{name}`
      * placeholders filled from `$params`; the rest of `$params` goes to the query (GET, DELETE) or a JSON body. A POST, PUT or DELETE
      * carries an `Idempotency-Key` (yours, or one made for the call and kept across its retries) and is retried as an idempotent write. Returns the
-     * decoded envelope (`data`, and on a list `next_cursor`, `total`, `meta`); a `204 No Content` answers `['data' => null]`.
+     * decoded envelope (`data`, and on a page list `current_page`, `per_page`, `last_page`, `total` and `meta`, on a time list
+     * `next_cursor`, `total` and `meta`); a `204 No Content` answers `['data' => null]`.
      *
      * @param array<string, mixed> $params
      * @param RequestOptions|array<string, mixed>|null $options

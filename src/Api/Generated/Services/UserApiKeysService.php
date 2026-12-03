@@ -20,7 +20,7 @@ class UserApiKeysService
     /**
      * public.userApiKeys.list — GET /user/api-keys
      *
-     * @param array{cursor?: string, direction?: 'asc'|'desc', include_total?: bool, limit?: int<1, 100>, search?: string, sort?: 'created_at'|'expires_at'|'last_used_at'|'name', status?: list<'active'|'expired'|'revoked'>} $params
+     * @param array{direction?: 'asc'|'desc', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, sort?: 'created_at'|'expires_at'|'last_used_at'|'name', status?: list<'active'|'expired'|'revoked'>} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<UserApiKeysListItem>
      */

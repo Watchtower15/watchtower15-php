@@ -12,19 +12,28 @@ use WatchTower15\Internal\Hydrate;
 final readonly class ServersSystemServicesItem implements Hydratable
 {
     /**
+     * @param list<ServersSystemServicesItemAlarmsItem> $alarms
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
+        public ?\DateTimeImmutable $absenceAcceptedAt,
+        public string $activation,
+        public ?\DateTimeImmutable $activeEnteredAt,
         public ?string $activeState,
+        public ?string $alarmState,
+        public array $alarms,
+        public bool $alarmsArmed,
         public int|float|null $cpuPercent,
         public ?string $description,
+        public ?int $exitCode,
         public ?\DateTimeImmutable $firstSeenAt,
-        public string $healthStatus,
+        public bool $healthy,
         public ?string $loadState,
         public ?int $memoryBytes,
         public ?\DateTimeImmutable $missingSince,
         public bool $monitored,
         public ?int $restarts,
+        public ?string $result,
         public ?\DateTimeImmutable $stateChangedAt,
         public ?string $subState,
         public ?string $unitFileState,
@@ -40,16 +49,24 @@ final readonly class ServersSystemServicesItem implements Hydratable
     public static function fromArray(array $data): static
     {
         return new static(
+            absenceAcceptedAt: isset($data['absence_accepted_at']) ? Hydrate::instant($data['absence_accepted_at']) : null,
+            activation: Hydrate::string($data['activation'] ?? null),
+            activeEnteredAt: isset($data['active_entered_at']) ? Hydrate::instant($data['active_entered_at']) : null,
             activeState: isset($data['active_state']) ? Hydrate::string($data['active_state']) : null,
+            alarmState: isset($data['alarm_state']) ? Hydrate::string($data['alarm_state']) : null,
+            alarms: Hydrate::list($data['alarms'] ?? null, static fn (mixed $row): ServersSystemServicesItemAlarmsItem => ServersSystemServicesItemAlarmsItem::fromArray(Hydrate::array($row))),
+            alarmsArmed: Hydrate::bool($data['alarms_armed'] ?? null),
             cpuPercent: isset($data['cpu_percent']) ? Hydrate::float($data['cpu_percent']) : null,
             description: isset($data['description']) ? Hydrate::string($data['description']) : null,
+            exitCode: isset($data['exit_code']) ? Hydrate::int($data['exit_code']) : null,
             firstSeenAt: isset($data['first_seen_at']) ? Hydrate::instant($data['first_seen_at']) : null,
-            healthStatus: Hydrate::string($data['health_status'] ?? null),
+            healthy: Hydrate::bool($data['healthy'] ?? null),
             loadState: isset($data['load_state']) ? Hydrate::string($data['load_state']) : null,
             memoryBytes: isset($data['memory_bytes']) ? Hydrate::int($data['memory_bytes']) : null,
             missingSince: isset($data['missing_since']) ? Hydrate::instant($data['missing_since']) : null,
             monitored: Hydrate::bool($data['monitored'] ?? null),
             restarts: isset($data['restarts']) ? Hydrate::int($data['restarts']) : null,
+            result: isset($data['result']) ? Hydrate::string($data['result']) : null,
             stateChangedAt: isset($data['state_changed_at']) ? Hydrate::instant($data['state_changed_at']) : null,
             subState: isset($data['sub_state']) ? Hydrate::string($data['sub_state']) : null,
             unitFileState: isset($data['unit_file_state']) ? Hydrate::string($data['unit_file_state']) : null,
