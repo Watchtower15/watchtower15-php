@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = 'a2ee2e4f13c2e1c147e88a4254aac18c7706c6bf2a11a77f03ad326556ef17e5';
+    public const SPEC_SHA256 = '2edda59665a9511495a9db7927b76016eba6c970ee3a907a4f77e299d5da0161';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -225,7 +225,7 @@ final class OperationTable
             'method' => 'GET',
             'path' => '/audit-actions',
             'pathParams' => [],
-            'query' => ['action', 'actor_uuid', 'category', 'direction', 'entity_type', 'entity_uuid', 'from', 'include_total', 'lane', 'limit', 'page', 'per_page', 'period', 'search', 'to'],
+            'query' => ['action', 'actor_uuid', 'category', 'direction', 'entity_type', 'entity_uuid', 'from', 'include_total', 'lane', 'limit', 'page', 'per_page', 'period', 'resource', 'to'],
             'body' => null,
             'paged' => true,
             'meta' => null,
@@ -753,7 +753,7 @@ final class OperationTable
             'method' => 'GET',
             'path' => '/domains',
             'pathParams' => [],
-            'query' => ['direction', 'health', 'include_total', 'limit', 'page', 'per_page', 'search', 'sort', 'status', 'tag_uuids'],
+            'query' => ['direction', 'health', 'include_total', 'limit', 'page', 'per_page', 'registrar', 'search', 'sort', 'status', 'tag_uuids'],
             'body' => null,
             'paged' => true,
             'meta' => null,
