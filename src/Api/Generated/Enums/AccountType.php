@@ -11,5 +11,6 @@ enum AccountType: string
 {
     case Courtesy = 'courtesy';
     case CourtesyTrial = 'courtesy_trial';
+    case Free = 'free';
     case Standard = 'standard';
 }

@@ -52,6 +52,7 @@ makes such a change a major release, because the API removed them and 1.0.14's m
 - `result` (the `Services…TestRunsStartNewResult`, `…StartSavedResult` and `…ViewResult` models) is gone from a test run: read the
   run's own fields. The Services run list's `meta` no longer carries `path`.
 - `with_parameters` is no longer a `$params` key of `services->collectorPreview()`.
+- `Enums\AccountType` gains `free` (the organisation's billing source on the Free plan).
 - Nothing else changes: the release adds no operation and no other field, and every other model reads as in 1.0.14.
 
 ## Paging in 1.0.12
