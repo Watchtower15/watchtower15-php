@@ -46,6 +46,26 @@ final class FlusherTest extends TestCase
         return array_map(static fn ($r): string => (string) $r->header('Idempotency-Key'), $h->transport->requests());
     }
 
+    public function testP20aTwoFinalFlushesInOneMinuteSendEachDeltaOfTheOpenBucketUnderAKeyOfItsOwn(): void
+    {
+        $h = new PipeHarness();
+        $h->aggregator->increment('orders.paid');
+        $h->accept();
+        self::assertSame(1, $h->aggregator->flush(true)->requests);
+        $h->aggregator->increment('orders.paid');
+        $h->accept();
+        self::assertSame(1, $h->aggregator->flush(true)->requests, 'the second delta is sent: the open bucket was not marked flushed');
+
+        $requests = $h->transport->requests();
+        self::assertCount(2, $requests);
+        self::assertSame($requests[0]->body, $requests[1]->body, 'the same point, a delta of 1 each time');
+        self::assertNotSame($requests[0]->header('Idempotency-Key'), $requests[1]->header('Idempotency-Key'), 'never one key for two deltas (conformance AGG-17)');
+        self::assertMatchesRegularExpression('/^wt15agg-[0-9a-f]{64}$/', (string) $requests[1]->header('Idempotency-Key'));
+
+        $h->advance(65);
+        self::assertSame(0, $h->aggregator->flush()->requests, 'a later run finds the bucket empty and sends nothing');
+    }
+
     public function testP3TwoClosedBucketsAreSentOldestFirstAndTheOpenOneIsLeftAlone(): void
     {
         $h = new PipeHarness();

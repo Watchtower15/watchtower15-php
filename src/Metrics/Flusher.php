@@ -34,6 +34,15 @@ final class Flusher
     private const CHUNK_POINTS = 1000;
 
     /**
+     * How many times a final flush sent each open bucket, by bucket: a final flush (a one-process store, so this process's alone) sends the open bucket
+     * without marking it flushed, so what is counted into it afterwards (a serverless invocation's next delta) is sent again, under a key that carries
+     * this count (`|o<n>`) and so never repeats an earlier body's key.
+     *
+     * @var array<int, int>
+     */
+    private array $openSends = [];
+
+    /**
      * @param array<string, 'count'|'level'>|null $allowList  Valid entries only.
      * @param list<string>                        $configProblems
      *
@@ -167,13 +176,21 @@ final class Flusher
         $from = $last === null ? $current - $this->maxBuckets : max($last + 1, $current - $this->maxBuckets);
 
         $instance = null;
+        foreach (array_keys($this->openSends) as $b) {
+            if ($b < $current) {
+                unset($this->openSends[$b]);
+            }
+        }
         for ($b = $from; $b <= $newest; $b++) {
+            $open = $final && $b === $current;
             $data = $this->call(fn (): array => $this->store->read($b));
             $points = $this->points($b, $data);
             if ($points === []) {
-                $this->call(function () use ($b): void {
+                $this->call(function () use ($b, $open): void {
                     $this->store->forget($b);
-                    $this->store->markFlushed($b);
+                    if (! $open) {
+                        $this->store->markFlushed($b);
+                    }
                 });
                 $run->bucketsEmpty++;
 
@@ -185,6 +202,10 @@ final class Flusher
                 return;
             }
             $instance ??= $this->call(fn (): string => $this->store->instanceId());
+            $openSend = null;
+            if ($open) {
+                $openSend = $this->openSends[$b] = ($this->openSends[$b] ?? 0) + 1;
+            }
 
             $sent = false;
             foreach (array_chunk($points, self::CHUNK_POINTS) as $index => $chunk) {
@@ -193,7 +214,7 @@ final class Flusher
 
                     return;
                 }
-                $outcome = $this->send($run, $b, $index, $chunk, $instance);
+                $outcome = $this->send($run, $b, $index, $chunk, $instance, $openSend);
                 if ($outcome === 'done') {
                     $sent = true;
                 } elseif ($outcome !== 'dropped') {
@@ -202,9 +223,11 @@ final class Flusher
                     return;
                 }
             }
-            $this->call(function () use ($b): void {
+            $this->call(function () use ($b, $open): void {
                 $this->store->forget($b);
-                $this->store->markFlushed($b);
+                if (! $open) {
+                    $this->store->markFlushed($b);
+                }
             });
             if ($sent) {
                 $run->bucketsSent++;
@@ -223,12 +246,13 @@ final class Flusher
      *
      * @return string `done`, `dropped`, or a stop reason
      */
-    private function send(FlushRun $run, int $bucket, int $index, array $chunk, string $instance): string
+    private function send(FlushRun $run, int $bucket, int $index, array $chunk, string $instance, ?int $openSend = null): string
     {
         try {
             $json = json_encode($chunk, JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
             $hash = $this->client->metricsTokenHash();
-            $key = 'wt15agg-' . hash('sha256', $hash . '|' . hash('sha256', $instance) . '|60|' . $bucket . '|' . $index . '|' . hash('sha256', $json));
+            $key = 'wt15agg-' . hash('sha256', $hash . '|' . hash('sha256', $instance) . '|60|' . $bucket . '|' . $index . '|' . hash('sha256', $json)
+                . ($openSend === null ? '' : '|o' . $openSend));
             $run->requests++;
             $result = $this->client->ingest->metrics->push(
                 $chunk,
