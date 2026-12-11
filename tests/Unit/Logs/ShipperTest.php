@@ -46,6 +46,31 @@ final class ShipperTest extends TestCase
         self::assertCount(2, $t->self->records, 'reported again an hour later');
     }
 
+    public function testLg5aEachPushReportsTheLinesSentAndTheLinesNotSentByReason(): void
+    {
+        $t = new LogHarness();
+        $handler = $t->handler();
+        self::assertNull($handler->lastShipReport(), 'nothing pushed yet');
+        $t->answers($t->ok(2));
+        $handler->handleBatch([$t->record('first'), $t->record(''), $t->record('third')]);
+        $report = $handler->lastShipReport();
+        self::assertNotNull($report);
+        self::assertSame(2, $report->linesSent);
+        self::assertSame(['invalid_payload' => 1], $report->notSent);
+
+        $t->answers(MockTransport::envelope(400, [], 'bad'));
+        $handler->handle($t->record());
+        self::assertNotSame($report, $handler->lastShipReport(), 'each push its own report');
+        self::assertSame(0, $handler->lastShipReport()?->linesSent);
+        self::assertSame(['rejected_400' => 1], $handler->lastShipReport()?->notSent);
+
+        $t = new LogHarness(['logsToken' => null]);
+        $handler = $t->handler();
+        $handler->handle($t->record());
+        self::assertSame(['missing_token' => 1], $handler->lastShipReport()?->notSent);
+        self::assertSame(0, $handler->lastShipReport()?->linesSent);
+    }
+
     public function testLg6ARetryHasTheSameBytesAndKeyAndAChunkItsOwn(): void
     {
         $t = new LogHarness();

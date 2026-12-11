@@ -18,6 +18,7 @@ use WatchTower15\Lifecycle\PhpShutdownStrategy;
 use WatchTower15\Lifecycle\ShutdownStrategy;
 use WatchTower15\Logs\Breaker\BreakerStore;
 use WatchTower15\Logs\LogShipper;
+use WatchTower15\Logs\ShipReport;
 
 /**
  * Sends Monolog records to WatchTower15 log ingest: the levels unchanged (Monolog 3's eight are ingest's eight), the channel or
@@ -36,6 +37,8 @@ class WatchTower15Handler extends AbstractProcessingHandler
     private readonly LogShipper $shipper;
 
     private readonly ShutdownStrategy $strategy;
+
+    private ?ShipReport $lastShipReport = null;
 
     /**
      * @param Client|\Closure(): Client                         $client
@@ -64,6 +67,16 @@ class WatchTower15Handler extends AbstractProcessingHandler
                 self::$shuttingDown = true;
             });
         }
+    }
+
+    /**
+     * What this handler's last push did; null before its first. A buffered batch is one push.
+     *
+     * @internal for tests and the conformance runner
+     */
+    public function lastShipReport(): ?ShipReport
+    {
+        return $this->lastShipReport;
     }
 
     /** @internal for tests: forgets the shutdown marker. */
@@ -147,7 +160,7 @@ class WatchTower15Handler extends AbstractProcessingHandler
 
             return;
         }
-        $shipper->ship($lines);
+        $this->lastShipReport = $shipper->ship($lines);
     }
 
     /** A record the SDK wrote itself (SDK04's `LevelLogger`, or a flush's own report) is never sent. */

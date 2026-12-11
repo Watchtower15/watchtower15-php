@@ -75,10 +75,10 @@ final class LogShipper
     /**
      * @param list<array{message: string, logged_at?: \DateTimeInterface, log_level?: string, stream_name?: string}> $lines
      */
-    public function ship(array $lines): void
+    public function ship(array $lines): ShipReport
     {
         if ($lines === [] || self::$busy) {
-            return;
+            return new ShipReport();
         }
         self::$busy = true;
         $counts = [];
@@ -97,6 +97,8 @@ final class LogShipper
         } finally {
             self::$busy = false;
         }
+
+        return new ShipReport(max(0, count($lines) - array_sum($counts)), $counts);
     }
 
     /**
