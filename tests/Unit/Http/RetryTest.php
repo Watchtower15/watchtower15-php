@@ -16,6 +16,7 @@ use WatchTower15\Exception\UnexpectedResponseException;
 use WatchTower15\Http\RequestOptions;
 use WatchTower15\Http\RetryPolicy;
 use WatchTower15\Internal\ErrorMapper;
+use WatchTower15\Internal\Json;
 use WatchTower15\Internal\Secrets;
 use WatchTower15\Internal\SecretsHandle;
 use WatchTower15\Internal\Sender;
@@ -200,6 +201,33 @@ final class RetryTest extends TestCase
         $h->transport->append(MockTransport::problem(429, 'rate_limited', 'slow', [], ['Retry-After' => '1']), Harness::meBody());
         $h->client->me(['max_retry_wait' => 2.0]);
         self::assertSame([1.0], $h->sleeper->waits);
+    }
+
+    public function testR5aAPerCallTimeoutBelowTheClientsConnectTimeoutBoundsTheConnectToo(): void
+    {
+        $h = new Harness();
+        $h->transport->append(Harness::meBody(), Harness::meBody());
+        $h->client->me(['timeout' => 0.5]);
+        self::assertSame(0.5, $h->transport->requests()[0]->options->timeout);
+        self::assertSame(0.5, $h->transport->requests()[0]->options->connectTimeout, 'the client\'s 2 s connect bounded by the call\'s 0.5 s (conformance ERR-14, RET-01, REQ-03)');
+        $h->client->me(['timeout' => 5.0, 'connect_timeout' => 1.0]);
+        self::assertSame(1.0, $h->transport->requests()[1]->options->connectTimeout);
+    }
+
+    public function testR7aARetryAfterDateIsReadOnTheClientsClockAndLastResponseNamesTheProblemsRequestId(): void
+    {
+        $h = new Harness(['maxRetries' => 0]);
+        $date = $h->clock->now()->modify('+5 seconds')->setTimezone(new \DateTimeZone('UTC'))->format('D, d M Y H:i:s \G\M\T');
+        $body = Json::encode(['type' => 'x', 'title' => 'slow', 'status' => 429, 'code' => 'rate_limited', 'detail' => 'Slow.', 'request_id' => 'req-body']);
+        $h->transport->append(new Response(429, ['Content-Type' => 'application/problem+json', 'Retry-After' => $date], $body));
+        try {
+            $h->client->me();
+            self::fail('expected a rate limit');
+        } catch (RateLimitException $e) {
+            self::assertSame(5, $e->getRetryAfter(), 'five seconds after the client\'s clock, not the wall clock (conformance ERR-08)');
+            self::assertSame('req-body', $e->getRequestId());
+        }
+        self::assertSame('req-body', $h->client->lastResponse()?->requestId, 'the answer\'s own request id, from its body (conformance META-01)');
     }
 
     /** @return iterable<string, array{array<string, mixed>, string}> */

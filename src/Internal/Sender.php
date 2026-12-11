@@ -152,10 +152,11 @@ final class Sender
     ): Answer {
         $options ??= new RequestOptions();
         $timeout = $options->timeout ?? $this->timeout;
-        $connectTimeout = $options->connectTimeout ?? $this->connectTimeout;
-        if ($connectTimeout > $timeout) {
+        if ($options->connectTimeout !== null && $options->connectTimeout > $timeout) {
             throw new ConfigurationException('The request option `connectTimeout` must not exceed the timeout that applies.');
         }
+        // The client's connect timeout never outlasts a shorter per-call timeout: the call's timeout bounds its connect too.
+        $connectTimeout = min($options->connectTimeout ?? $this->connectTimeout, $timeout);
         $maxRetries = $options->maxRetries ?? $this->maxRetries;
         $maxWait = $options->maxRetryWait ?? self::MAX_RATE_LIMIT_WAIT_SECONDS;
         $transportOptions = new TransportOptions($timeout, $connectTimeout);
@@ -216,7 +217,11 @@ final class Sender
                 }
             }
 
-            $failure = ErrorMapper::map($response, $api, $operation);
+            $failure = ErrorMapper::map($response, $api, $operation, $this->clock->now());
+            // The failure's request id is the answer's own (its body's, else X-Request-Id): lastResponse() names the same one.
+            if ($failure->getRequestId() !== null && $failure->getRequestId() !== $info->requestId) {
+                $this->last = new ResponseInfo($info->statusCode, $info->headers, $failure->getRequestId(), $info->operation, $info->replayed, $info->rateLimit);
+            }
             if ($failure instanceof AuthenticationException && $credential === Secrets::METRICS) {
                 Secrets::forgetMemo($this->secrets);
             }

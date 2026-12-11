@@ -128,7 +128,8 @@ $wt15 = Client::fromEnvironment(timeout: 5.0); // a named argument overrides
 A call that needs a credential you did not give throws a `ConfigurationException` naming the parameter and its variable.
 
 The per-call options `timeout`, `connect_timeout`, `max_retries` and `max_retry_wait` go in an array (or an
-`Http\RequestOptions`) as the last argument of any call: `$wt15->me(['timeout' => 5.0])`.
+`Http\RequestOptions`) as the last argument of any call: `$wt15->me(['timeout' => 5.0])`. A per-call `timeout` below the client's
+`connectTimeout` bounds the connect too; a per-call `connect_timeout` above the timeout that applies is refused.
 
 ## Who am I
 
@@ -530,7 +531,7 @@ signatures name Monolog 3's `LogRecord`. For a Monolog 2 application, use Monolo
 
 * One line per record: `message` is the record formatted by the handler's formatter (by default `%message% %context% %extra%`, with
   the exception's trace), `log_level` the record's level unchanged (Monolog's eight levels are ingest's eight), `logged_at` the
-  record's time, `stream_name` the handler's `stream` option or else the record's channel. A stream name that does not match ingest's
+  record's time (sent as epoch milliseconds), `stream_name` the handler's `stream` option or else the record's channel. A stream name that does not match ingest's
   pattern (`^[A-Za-z0-9._/@:+-]{1,255}$`) is left out, so the source's own name applies. A blank message is dropped.
 * **Wrap the handler in `BufferHandler`**, so a request's lines go in one push. The handler's own level and its processors hold on
   that batch path. Unwrapped, it sends each record as it is logged.

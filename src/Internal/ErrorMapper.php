@@ -65,14 +65,17 @@ final class ErrorMapper
         return self::codeFrom($body);
     }
 
-    public static function map(ResponseInterface $response, string $api, string $operation): ApiException
+    /**
+     * @param \DateTimeImmutable|null $now the client's clock, which a `Retry-After` HTTP date is read against (now by default)
+     */
+    public static function map(ResponseInterface $response, string $api, string $operation, ?\DateTimeImmutable $now = null): ApiException
     {
         $status = $response->getStatusCode();
         $headers = $response->getHeaders();
         $contentType = $response->getHeaderLine('Content-Type');
         $cfRay = $response->getHeaderLine('CF-Ray');
         $headerRequestId = $response->getHeaderLine('X-Request-Id');
-        $retryAfter = self::retryAfter($response);
+        $retryAfter = self::retryAfter($response, $now);
 
         if ($status >= 300 && $status <= 399) {
             $location = $response->getHeaderLine('Location');
