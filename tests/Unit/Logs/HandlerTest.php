@@ -31,7 +31,7 @@ final class HandlerTest extends TestCase
         $request = $t->h->transport->requests()[0];
         self::assertCount(3, $request->body['lines']);
         self::assertSame('one', $request->body['lines'][0]['message']);
-        self::assertSame('2026-10-31T12:00:00.123Z', $request->body['lines'][0]['logged_at']);
+        self::assertSame(1793448000123, $request->body['lines'][0]['logged_at'], 'epoch milliseconds, 12:00:00.123 UTC');
         self::assertSame('error', $request->body['lines'][0]['log_level']);
         self::assertSame('billing', $request->body['lines'][0]['stream_name']);
         self::assertSame(3.0, $request->options->timeout);

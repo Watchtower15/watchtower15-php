@@ -65,9 +65,10 @@ final class LogsPublisher
             if (isset($line['raw_line']) && is_string($line['raw_line'])) {
                 $line['raw_line'] = Utf8::cut($line['raw_line'], self::MAX_TEXT_BYTES);
             }
+            // An instant goes as epoch milliseconds, as a point's `recorded_at` does and as the other SDKs send it (the conformance suite's LOG-01).
             if (($line['logged_at'] ?? null) instanceof \DateTimeInterface) {
-                $at = \DateTimeImmutable::createFromInterface($line['logged_at'])->setTimezone(new \DateTimeZone('UTC'));
-                $line['logged_at'] = $at->format('Y-m-d\TH:i:s.v\Z');
+                $at = $line['logged_at'];
+                $line['logged_at'] = (int) $at->format('U') * 1000 + (int) $at->format('v');
             }
             try {
                 $encoded[] = Json::encode($line, true);

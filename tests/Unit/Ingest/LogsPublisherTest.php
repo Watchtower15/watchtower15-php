@@ -37,7 +37,7 @@ final class LogsPublisherTest extends TestCase
         self::assertStringStartsWith("\x1f\x8b", $request->rawBody);
         self::assertCount(3, $request->body['lines']);
         self::assertArrayNotHasKey('logged_at', $request->body['lines'][1]);
-        self::assertSame('2026-10-31T10:00:00.123Z', $request->body['lines'][2]['logged_at']);
+        self::assertSame(1793440800123, $request->body['lines'][2]['logged_at'], 'epoch milliseconds, 10:00:00.123 UTC');
         self::assertMatchesRegularExpression('/^wt15php-[0-9a-f]{64}$/', (string) $request->header('Idempotency-Key'));
         self::assertSame('logs', $result->kind);
         self::assertSame([], $result->rejected);

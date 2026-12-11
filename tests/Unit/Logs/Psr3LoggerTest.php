@@ -31,7 +31,7 @@ final class Psr3LoggerTest extends TestCase
         self::assertSame('User ann ordered 42 {"user":"ann","order":42}', $line['message']);
         self::assertSame('error', $line['log_level']);
         self::assertSame('app', $line['stream_name']);
-        self::assertSame('2026-10-31T12:00:00.000Z', $line['logged_at']);
+        self::assertSame(1793448000000, $line['logged_at'], 'epoch milliseconds, 12:00:00 UTC');
     }
 
     public function testLg12AnExceptionIsRenderedWithItsTraceAfterTheJson(): void
