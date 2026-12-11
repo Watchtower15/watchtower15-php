@@ -134,5 +134,12 @@ final class CurlTransportTest extends TestCase
         self::assertTrue($transport->buildOptions($request, new TransportOptions(0.5, 0.25))[CURLOPT_NOSIGNAL]);
         self::assertTrue($transport->buildOptions($request, new TransportOptions(5.0, 0.5))[CURLOPT_NOSIGNAL]);
         self::assertArrayNotHasKey(CURLOPT_NOSIGNAL, $transport->buildOptions($request, new TransportOptions(1.0, 1.0)));
+
+        // A write is never resent by cURL itself on a reused connection that died: it goes on a fresh one; a read may reuse one.
+        self::assertTrue($normal[CURLOPT_FRESH_CONNECT]);
+        foreach (['PUT', 'PATCH', 'DELETE'] as $method) {
+            self::assertTrue($transport->buildOptions(new Request($method, 'https://api.watchtower15.com/x'), new TransportOptions())[CURLOPT_FRESH_CONNECT]);
+        }
+        self::assertArrayNotHasKey(CURLOPT_FRESH_CONNECT, $transport->buildOptions(new Request('GET', 'https://api.watchtower15.com/x'), new TransportOptions()));
     }
 }

@@ -125,6 +125,11 @@ final class CurlTransport implements Transport
         if ($request->getMethod() === 'HEAD') {
             $curl[CURLOPT_NOBODY] = true;
         }
+        // A write goes on a fresh connection: cURL resends a request on its own, unseen by the retry policy, when a reused connection dies before an
+        // answer, and a write is sent only as often as the policy says (a cut write is the policy's to retry, under its same key).
+        if (! in_array($request->getMethod(), ['GET', 'HEAD'], true)) {
+            $curl[CURLOPT_FRESH_CONNECT] = true;
+        }
 
         return $curl;
     }
