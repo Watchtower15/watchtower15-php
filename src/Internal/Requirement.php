@@ -10,9 +10,9 @@ use WatchTower15\ConfigurationException;
 final class Requirement
 {
     private const NAMES = [
-        Secrets::API => ['apiKey', 'WT15_API_KEY'],
-        Secrets::METRICS => ['metricsToken', 'WT15_METRICS_TOKEN'],
-        Secrets::LOGS => ['logsToken', 'WT15_LOGS_TOKEN'],
+        Secrets::API => ['apiKey', 'api_key', 'WT15_API_KEY'],
+        Secrets::METRICS => ['metricsToken', 'metrics_token', 'WT15_METRICS_TOKEN'],
+        Secrets::LOGS => ['logsToken', 'logs_token', 'WT15_LOGS_TOKEN'],
     ];
 
     private function __construct()
@@ -25,9 +25,9 @@ final class Requirement
     public static function credential(SecretsHandle $handle, string $kind): void
     {
         if (! Secrets::has($handle, $kind)) {
-            [$parameter, $variable] = self::NAMES[$kind];
+            [$parameter, $neutral, $variable] = self::NAMES[$kind];
 
-            throw new ConfigurationException(sprintf('This call needs `%s` (the %s environment variable), which is not configured.', $parameter, $variable));
+            throw new ConfigurationException(sprintf('This call needs `%s` (`%s`, or the %s environment variable), which is not configured.', $parameter, $neutral, $variable));
         }
     }
 }

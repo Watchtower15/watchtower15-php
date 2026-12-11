@@ -90,17 +90,17 @@ final class CredentialFormatTest extends TestCase
         new Client(metricsToken: 'wt15ms_' . str_repeat('a', 63));
     }
 
-    /** @return iterable<string, array{array<string, string>, string, string}> */
+    /** @return iterable<string, array{array<string, string>, string, string, string}> */
     public static function wrongSlots(): iterable
     {
-        yield 'metric token as apiKey' => [['apiKey' => Keys::metrics()], 'metric source token', 'metricsToken'];
-        yield 'log token as metricsToken' => [['metricsToken' => Keys::logs()], 'log source token', 'logsToken'];
-        yield 'API key as logsToken' => [['logsToken' => Keys::apiKey()], 'API key', 'apiKey'];
+        yield 'metric token as apiKey' => [['apiKey' => Keys::metrics()], 'metric source token', 'metricsToken', 'WT15_METRICS_TOKEN'];
+        yield 'log token as metricsToken' => [['metricsToken' => Keys::logs()], 'log source token', 'logsToken', 'WT15_LOGS_TOKEN'];
+        yield 'API key as logsToken' => [['logsToken' => Keys::apiKey()], 'API key', 'apiKey', 'WT15_API_KEY'];
     }
 
     /** @param array<string, string> $arguments */
     #[DataProvider('wrongSlots')]
-    public function testC5ACredentialInTheWrongSlotIsNamed(array $arguments, string $what, string $param): void
+    public function testC5ACredentialInTheWrongSlotIsNamed(array $arguments, string $what, string $param, string $variable): void
     {
         try {
             new Client(...$arguments);
@@ -108,6 +108,7 @@ final class CredentialFormatTest extends TestCase
         } catch (ConfigurationException $e) {
             self::assertStringContainsString($what, $e->getMessage());
             self::assertStringContainsString('`' . $param . '`', $e->getMessage());
+            self::assertStringContainsString($variable, $e->getMessage(), 'the variable that takes it (conformance CRED-07, CRED-08)');
             self::assertStringContainsString('…', $e->getMessage());
         }
     }

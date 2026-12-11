@@ -347,9 +347,14 @@ class Client
         $actual = CredentialFormat::kindOf($value);
         if ($actual !== null && $actual !== $kind) {
             throw new ConfigurationException(sprintf(
-                'This is %s: pass it as `%s`, not `%s`.',
+                'This is %s: pass it as `%s` (or the %s environment variable), not `%s`.',
                 CredentialFormat::describe($value),
                 CredentialFormat::parameterFor($actual),
+                match ($actual) {
+                    'api_key' => 'WT15_API_KEY',
+                    'metrics_token' => 'WT15_METRICS_TOKEN',
+                    default => 'WT15_LOGS_TOKEN',
+                },
                 $parameter,
             ));
         }

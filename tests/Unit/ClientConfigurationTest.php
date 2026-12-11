@@ -29,16 +29,17 @@ final class ClientConfigurationTest extends TestCase
         $client = new Client(httpClient: $mock);
 
         $calls = [
-            ['apiKey', 'WT15_API_KEY', static fn () => $client->me()],
-            ['metricsToken', 'WT15_METRICS_TOKEN', static fn () => $client->ingest->metrics->push([['metric' => 'a', 'metric_type' => 'count', 'value' => 1]])],
-            ['logsToken', 'WT15_LOGS_TOKEN', static fn () => $client->ingest->logs->push([['message' => 'hello']])],
+            ['apiKey', 'WT15_API_KEY', static fn () => $client->me(), 'api_key'],
+            ['metricsToken', 'WT15_METRICS_TOKEN', static fn () => $client->ingest->metrics->push([['metric' => 'a', 'metric_type' => 'count', 'value' => 1]]), 'metrics_token'],
+            ['logsToken', 'WT15_LOGS_TOKEN', static fn () => $client->ingest->logs->push([['message' => 'hello']]), 'logs_token'],
         ];
-        foreach ($calls as [$param, $variable, $call]) {
+        foreach ($calls as [$param, $variable, $call, $neutral]) {
             try {
                 $call();
                 self::fail('expected ConfigurationException');
             } catch (ConfigurationException $e) {
                 self::assertStringContainsString($param, $e->getMessage());
+                self::assertStringContainsString('`' . $neutral . '`', $e->getMessage(), 'the snake_case name too (conformance CRED-01)');
                 self::assertStringContainsString($variable, $e->getMessage());
             }
         }
