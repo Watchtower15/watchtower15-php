@@ -16,6 +16,7 @@ final readonly class DatabasesMetricsSeriesItemLabels implements Hydratable
      */
     public function __construct(
         public ?string $cpu,
+        public ?string $databaseKey,
         public ?string $device,
         public ?string $interface,
         public ?string $mount,
@@ -31,6 +32,7 @@ final readonly class DatabasesMetricsSeriesItemLabels implements Hydratable
     {
         return new static(
             cpu: isset($data['cpu']) ? Hydrate::string($data['cpu']) : null,
+            databaseKey: isset($data['database_key']) ? Hydrate::string($data['database_key']) : null,
             device: isset($data['device']) ? Hydrate::string($data['device']) : null,
             interface: isset($data['interface']) ? Hydrate::string($data['interface']) : null,
             mount: isset($data['mount']) ? Hydrate::string($data['mount']) : null,

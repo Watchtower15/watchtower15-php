@@ -26,7 +26,11 @@
       "console_url": "x",
       "supplier_identifier": null,
       "supplier_name": null,
-      "alarm_snoozed_until": null
+      "alarm_snoozed_until": null,
+      "attention": {
+        "count": 1,
+        "reasons": []
+      }
     }
   ],
   "current_page": 1,

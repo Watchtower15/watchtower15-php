@@ -32,10 +32,12 @@ use WatchTower15\Api\Generated\Models\ServersProvision;
 use WatchTower15\Api\Generated\Models\ServersReactivate;
 use WatchTower15\Api\Generated\Models\ServersRecheckOsUpdates;
 use WatchTower15\Api\Generated\Models\ServersRecheckPosture;
+use WatchTower15\Api\Generated\Models\ServersRequestSecurityMatch;
 use WatchTower15\Api\Generated\Models\ServersRestoreSecurityFinding;
 use WatchTower15\Api\Generated\Models\ServersRevoke;
 use WatchTower15\Api\Generated\Models\ServersRotateToken;
 use WatchTower15\Api\Generated\Models\ServersSecurityFinding;
+use WatchTower15\Api\Generated\Models\ServersSecurityMatch;
 use WatchTower15\Api\Generated\Models\ServersSystemServicesItem;
 use WatchTower15\Api\Generated\Models\ServersSystemServicesMeta;
 use WatchTower15\Api\Generated\Models\ServersUpdate;
@@ -266,7 +268,7 @@ class ServersService
     /**
      * public.servers.list — GET /servers
      *
-     * @param array{archived?: bool, connectivity?: list<'catching_up'|'connected'|'delayed'|'never_seen'|'powered_off'|'rejected'|'unreachable'>, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, os_type?: 'freebsd'|'linux'|'other'|'windows', page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, security_health?: list<'critical'|'healthy'|'unknown'|'warning'>, sort?: 'agent_status'|'health_status'|'hostname'|'last_seen'|'name', status?: list<'active'|'pending_approval'|'revoked'>, tag_uuids?: list<non-empty-string>} $params
+     * @param array{archived?: bool, attention?: bool, connectivity?: list<'catching_up'|'connected'|'delayed'|'never_seen'|'powered_off'|'rejected'|'unreachable'>, direction?: 'asc'|'desc', health?: list<'critical'|'healthy'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, os_type?: 'freebsd'|'linux'|'other'|'windows', page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, security_health?: list<'critical'|'healthy'|'unknown'|'warning'>, sort?: 'agent_status'|'health_status'|'hostname'|'last_seen'|'name', status?: list<'active'|'pending_approval'|'revoked'>, tag_uuids?: list<non-empty-string>, untagged?: bool} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServersListItem>
      */
@@ -414,6 +416,21 @@ class ServersService
     }
 
     /**
+     * public.servers.requestSecurityMatch — POST /servers/{server_uuid}/security/match
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
+     * @return ServersRequestSecurityMatch
+     */
+    public function requestSecurityMatch(string $serverUuid, array $params = [], RequestOptions|array|null $options = null): ServersRequestSecurityMatch
+    {
+        $result = $this->operations->call('public.servers.requestSecurityMatch', ['server_uuid' => $serverUuid], $params, $options);
+        assert($result instanceof ServersRequestSecurityMatch);
+
+        return $result;
+    }
+
+    /**
      * public.servers.restoreSecurityFinding — POST /servers/{server_uuid}/security-findings/{finding_uuid}/restore
      *
      * @param array{} $params
@@ -486,6 +503,21 @@ class ServersService
         $page = $this->operations->page('public.servers.securityFindings', ['server_uuid' => $serverUuid], $params, $options);
 
         return $page;
+    }
+
+    /**
+     * public.servers.securityMatch — GET /servers/{server_uuid}/security/match
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return ServersSecurityMatch
+     */
+    public function securityMatch(string $serverUuid, array $params = [], RequestOptions|array|null $options = null): ServersSecurityMatch
+    {
+        $result = $this->operations->call('public.servers.securityMatch', ['server_uuid' => $serverUuid], $params, $options);
+        assert($result instanceof ServersSecurityMatch);
+
+        return $result;
     }
 
     /**

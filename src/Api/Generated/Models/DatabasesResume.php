@@ -19,6 +19,7 @@ final readonly class DatabasesResume implements Hydratable
      */
     public function __construct(
         public ?string $authMethod,
+        public ?string $azureUnit,
         public ?string $caSource,
         public DatabasesResumeCollectorPool $collectorPool,
         public ?string $connectionType,
@@ -56,6 +57,7 @@ final readonly class DatabasesResume implements Hydratable
     {
         return new static(
             authMethod: isset($data['auth_method']) ? Hydrate::string($data['auth_method']) : null,
+            azureUnit: isset($data['azure_unit']) ? Hydrate::string($data['azure_unit']) : null,
             caSource: isset($data['ca_source']) ? Hydrate::string($data['ca_source']) : null,
             collectorPool: DatabasesResumeCollectorPool::fromArray(Hydrate::array($data['collector_pool'] ?? null)),
             connectionType: isset($data['connection_type']) ? Hydrate::string($data['connection_type']) : null,

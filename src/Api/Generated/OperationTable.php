@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = 'bceec7f7b965f776408b566cd6625f8bc62b743158b81ac3e93ff32bc5c5d878';
+    public const SPEC_SHA256 = '90a2a761196902249d132730ecd8738d281d2d1e7f47ab2bf09de89df2e76535';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -509,6 +509,18 @@ final class OperationTable
             'status' => 200,
             'idempotent' => true,
         ],
+        'public.databases.elasticPool' => [
+            'method' => 'GET',
+            'path' => '/databases/{database_uuid}/elastic-pool',
+            'pathParams' => ['database_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\DatabasesElasticPool::class,
+            'status' => 200,
+            'idempotent' => true,
+        ],
         'public.databases.failovers' => [
             'method' => 'GET',
             'path' => '/databases/{database_uuid}/failovers',
@@ -566,6 +578,18 @@ final class OperationTable
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\DatabasesPause::class,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.databases.providerPause' => [
+            'method' => 'GET',
+            'path' => '/databases/{database_uuid}/provider-pause',
+            'pathParams' => ['database_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\DatabasesProviderPause::class,
             'status' => 200,
             'idempotent' => true,
         ],
@@ -670,7 +694,7 @@ final class OperationTable
             'path' => '/databases/{database_uuid}',
             'pathParams' => ['database_uuid'],
             'query' => [],
-            'body' => ['auth_method', 'ca_source', 'cloud_identity_ref', 'cloud_resource_ref', 'collectors', 'connection_type', 'credential_ref', 'description', 'endpoint_host', 'endpoint_port', 'host_server_uuid', 'name', 'privacy_mode', 'provider', 'provider_edition', 'redaction_key_ref', 'setup_complete', 'socket_path', 'storage', 'tag_uuids', 'tls_mode', 'tls_server_name'],
+            'body' => ['auth_method', 'azure_elastic_pool', 'azure_unit', 'ca_source', 'cloud_identity_ref', 'cloud_resource_ref', 'collectors', 'connection_type', 'credential_ref', 'description', 'endpoint_database', 'endpoint_host', 'endpoint_instance_name', 'endpoint_port', 'host_server_uuid', 'name', 'privacy_mode', 'provider', 'provider_edition', 'redaction_key_ref', 'setup_complete', 'socket_path', 'storage', 'tag_uuids', 'tls_mode', 'tls_server_name'],
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\DatabasesUpdate::class,
@@ -1617,7 +1641,7 @@ final class OperationTable
             'method' => 'GET',
             'path' => '/servers',
             'pathParams' => [],
-            'query' => ['archived', 'connectivity', 'direction', 'health', 'include_total', 'limit', 'os_type', 'page', 'per_page', 'search', 'security_health', 'sort', 'status', 'tag_uuids'],
+            'query' => ['archived', 'attention', 'connectivity', 'direction', 'health', 'include_total', 'limit', 'os_type', 'page', 'per_page', 'search', 'security_health', 'sort', 'status', 'tag_uuids', 'untagged'],
             'body' => null,
             'paged' => true,
             'meta' => null,
@@ -1733,6 +1757,18 @@ final class OperationTable
             'status' => 202,
             'idempotent' => true,
         ],
+        'public.servers.requestSecurityMatch' => [
+            'method' => 'POST',
+            'path' => '/servers/{server_uuid}/security/match',
+            'pathParams' => ['server_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\ServersRequestSecurityMatch::class,
+            'status' => 202,
+            'idempotent' => true,
+        ],
         'public.servers.restoreSecurityFinding' => [
             'method' => 'POST',
             'path' => '/servers/{server_uuid}/security-findings/{finding_uuid}/restore',
@@ -1790,6 +1826,18 @@ final class OperationTable
             'paged' => true,
             'meta' => null,
             'model' => null,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.servers.securityMatch' => [
+            'method' => 'GET',
+            'path' => '/servers/{server_uuid}/security/match',
+            'pathParams' => ['server_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\ServersSecurityMatch::class,
             'status' => 200,
             'idempotent' => true,
         ],

@@ -82,6 +82,10 @@
       "proxy_port": 1
     },
     "notes": "x",
-    "alarm_snooze": null
+    "alarm_snooze": null,
+    "attention": {
+      "count": 1,
+      "reasons": []
+    }
   }
 }

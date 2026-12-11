@@ -15,9 +15,10 @@ final readonly class DatabasesVerifyCredentialsKeys implements Hydratable
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
-        public string $password,
+        public ?string $keytab,
+        public ?string $password,
         public string $redactionKey,
-        public string $user,
+        public ?string $user,
         private array $raw = [],
     ) {
     }
@@ -28,9 +29,10 @@ final readonly class DatabasesVerifyCredentialsKeys implements Hydratable
     public static function fromArray(array $data): static
     {
         return new static(
-            password: Hydrate::string($data['password'] ?? null),
+            keytab: isset($data['keytab']) ? Hydrate::string($data['keytab']) : null,
+            password: isset($data['password']) ? Hydrate::string($data['password']) : null,
             redactionKey: Hydrate::string($data['redaction_key'] ?? null),
-            user: Hydrate::string($data['user'] ?? null),
+            user: isset($data['user']) ? Hydrate::string($data['user']) : null,
             raw: $data,
         );
     }

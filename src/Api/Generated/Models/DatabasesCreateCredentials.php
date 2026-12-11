@@ -12,14 +12,20 @@ use WatchTower15\Internal\Hydrate;
 final readonly class DatabasesCreateCredentials implements Hydratable
 {
     /**
+     * @param list<string>|null $kdc
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
+        public ?string $domain,
+        public ?array $kdc,
         public ?DatabasesCreateCredentialsKeys $keys,
+        public ?string $keytabParameter,
         public string $method,
         public ?string $passwordParameter,
+        public ?string $realm,
         public ?string $redactionKeyParameter,
         public ?string $secret,
+        public ?string $spn,
         public ?string $user,
         private array $raw = [],
     ) {
@@ -31,11 +37,16 @@ final readonly class DatabasesCreateCredentials implements Hydratable
     public static function fromArray(array $data): static
     {
         return new static(
+            domain: isset($data['domain']) ? Hydrate::string($data['domain']) : null,
+            kdc: isset($data['kdc']) ? Hydrate::list($data['kdc'], Hydrate::string(...)) : null,
             keys: isset($data['keys']) ? DatabasesCreateCredentialsKeys::fromArray(Hydrate::array($data['keys'])) : null,
+            keytabParameter: isset($data['keytab_parameter']) ? Hydrate::string($data['keytab_parameter']) : null,
             method: Hydrate::string($data['method'] ?? null),
             passwordParameter: isset($data['password_parameter']) ? Hydrate::string($data['password_parameter']) : null,
+            realm: isset($data['realm']) ? Hydrate::string($data['realm']) : null,
             redactionKeyParameter: isset($data['redaction_key_parameter']) ? Hydrate::string($data['redaction_key_parameter']) : null,
             secret: isset($data['secret']) ? Hydrate::string($data['secret']) : null,
+            spn: isset($data['spn']) ? Hydrate::string($data['spn']) : null,
             user: isset($data['user']) ? Hydrate::string($data['user']) : null,
             raw: $data,
         );

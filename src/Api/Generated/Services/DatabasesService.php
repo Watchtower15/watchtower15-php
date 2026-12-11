@@ -15,11 +15,13 @@ use WatchTower15\Api\Generated\Models\DatabasesCollectors;
 use WatchTower15\Api\Generated\Models\DatabasesCoverage;
 use WatchTower15\Api\Generated\Models\DatabasesCreate;
 use WatchTower15\Api\Generated\Models\DatabasesDismissFinding;
+use WatchTower15\Api\Generated\Models\DatabasesElasticPool;
 use WatchTower15\Api\Generated\Models\DatabasesFailoversItem;
 use WatchTower15\Api\Generated\Models\DatabasesFindingsItem;
 use WatchTower15\Api\Generated\Models\DatabasesListItem;
 use WatchTower15\Api\Generated\Models\DatabasesMetrics;
 use WatchTower15\Api\Generated\Models\DatabasesPause;
+use WatchTower15\Api\Generated\Models\DatabasesProviderPause;
 use WatchTower15\Api\Generated\Models\DatabasesQueries;
 use WatchTower15\Api\Generated\Models\DatabasesReassign;
 use WatchTower15\Api\Generated\Models\DatabasesRefreshSchema;
@@ -191,6 +193,21 @@ class DatabasesService
     }
 
     /**
+     * public.databases.elasticPool — GET /databases/{database_uuid}/elastic-pool
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return DatabasesElasticPool
+     */
+    public function elasticPool(string $databaseUuid, array $params = [], RequestOptions|array|null $options = null): DatabasesElasticPool
+    {
+        $result = $this->operations->call('public.databases.elasticPool', ['database_uuid' => $databaseUuid], $params, $options);
+        assert($result instanceof DatabasesElasticPool);
+
+        return $result;
+    }
+
+    /**
      * public.databases.failovers — GET /databases/{database_uuid}/failovers
      *
      * @param array{from?: string, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, to?: string} $params
@@ -238,7 +255,7 @@ class DatabasesService
     /**
      * public.databases.metrics — GET /databases/{database_uuid}/metrics
      *
-     * @param array{from?: string, period?: string, set?: 'cloud', to?: string} $params
+     * @param array{from?: string, period?: string, set?: 'cloud'|'pool_databases', to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return DatabasesMetrics
      */
@@ -261,6 +278,21 @@ class DatabasesService
     {
         $result = $this->operations->call('public.databases.pause', ['database_uuid' => $databaseUuid], $params, $options);
         assert($result instanceof DatabasesPause);
+
+        return $result;
+    }
+
+    /**
+     * public.databases.providerPause — GET /databases/{database_uuid}/provider-pause
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return DatabasesProviderPause
+     */
+    public function providerPause(string $databaseUuid, array $params = [], RequestOptions|array|null $options = null): DatabasesProviderPause
+    {
+        $result = $this->operations->call('public.databases.providerPause', ['database_uuid' => $databaseUuid], $params, $options);
+        assert($result instanceof DatabasesProviderPause);
 
         return $result;
     }
@@ -358,7 +390,7 @@ class DatabasesService
     /**
      * public.databases.schemaChanges — GET /databases/{database_uuid}/schema-changes
      *
-     * @param array{action?: 'altered'|'created'|'dropped'|'renamed', from?: string, include_total?: bool, kind?: 'routine'|'table'|'view', limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, schema_key?: string, to?: string} $params
+     * @param array{action?: 'altered'|'created'|'dropped'|'renamed', from?: string, include_total?: bool, kind?: 'extension'|'materialized_view'|'partition'|'policy'|'routine'|'sequence'|'table'|'trigger'|'type'|'view', limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, schema_key?: string, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesSchemaChangesItem>
      */
@@ -388,7 +420,7 @@ class DatabasesService
     /**
      * public.databases.update — PUT /databases/{database_uuid}
      *
-     * @param array{auth_method?: 'aws_iam'|'entra_managed_identity'|'password'|'socket'|null, ca_source?: 'file'|'rds_bundle'|'system'|null, cloud_identity_ref?: string|null, cloud_resource_ref?: string|null, collectors?: array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection?: 'servers'|'tags', servers?: list<non-empty-string>|null}|null, connection_type?: 'loopback'|'private_network'|'public_endpoint'|'socket'|null, credential_ref?: list<string>|null, description?: string|null, endpoint_host?: string|null, endpoint_port?: int<1, 65535>|null, host_server_uuid?: non-empty-string|null, name?: string, privacy_mode?: 'counts'|'hashed'|'identifiers'|null, provider?: string, provider_edition?: string|null, redaction_key_ref?: list<string>|null, setup_complete?: bool|null, socket_path?: string|null, storage?: array{ceiling_gib?: int<1, 65536>|null}, tag_uuids?: list<non-empty-string|null>|null, tls_mode?: 'none'|'skip_verify'|'verify_ca'|'verify_identity'|null, tls_server_name?: string|null} $params
+     * @param array{auth_method?: 'aws_iam'|'entra_managed_identity'|'kerberos'|'password'|'socket'|null, azure_elastic_pool?: string|null, azure_unit?: 'database'|'elastic_pool'|null, ca_source?: 'file'|'rds_bundle'|'system'|null, cloud_identity_ref?: string|null, cloud_resource_ref?: string|null, collectors?: array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection?: 'servers'|'tags', servers?: list<non-empty-string>|null}|null, connection_type?: 'loopback'|'private_network'|'public_endpoint'|'socket'|null, credential_ref?: list<string>|null, description?: string|null, endpoint_database?: string|null, endpoint_host?: string|null, endpoint_instance_name?: string|null, endpoint_port?: int<1, 65535>|null, host_server_uuid?: non-empty-string|null, name?: string, privacy_mode?: 'counts'|'hashed'|'identifiers'|null, provider?: string, provider_edition?: string|null, redaction_key_ref?: list<string>|null, setup_complete?: bool|null, socket_path?: string|null, storage?: array{ceiling_gib?: int<1, 65536>|null}, tag_uuids?: list<non-empty-string|null>|null, tls_mode?: 'none'|'skip_verify'|'strict'|'verify_ca'|'verify_identity'|null, tls_server_name?: string|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return DatabasesUpdate
      */
