@@ -3,7 +3,7 @@
     "description": "The WatchTower15 PHP SDK: the framework-independent core.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://docs.watchtower15.com",
+    "homepage": "https://developer.watchtower15.com/sdks/php/",
     "support": {
         "source": "https://github.com/watchtower15/watchtower15-php",
         "email": "contact@watchtower15.com"
