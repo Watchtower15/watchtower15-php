@@ -390,7 +390,7 @@ class DatabasesService
     /**
      * public.databases.schemaChanges — GET /databases/{database_uuid}/schema-changes
      *
-     * @param array{action?: 'altered'|'created'|'dropped'|'renamed', from?: string, include_total?: bool, kind?: 'extension'|'materialized_view'|'partition'|'policy'|'routine'|'sequence'|'table'|'trigger'|'type'|'view', limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, schema_key?: string, to?: string} $params
+     * @param array{action?: 'altered'|'created'|'dropped'|'renamed', from?: string, include_total?: bool, kind?: 'extension'|'materialized_view'|'partition'|'policy'|'routine'|'sequence'|'synonym'|'table'|'trigger'|'type'|'view', limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, schema_key?: string, to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesSchemaChangesItem>
      */
