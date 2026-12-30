@@ -33,7 +33,9 @@
         "x"
       ],
       "last_seen_at": 1798761600000,
-      "connectivity_state": "x"
+      "connectivity_state": "x",
+      "service_account": "x",
+      "network_account": "x"
     },
     "disks": [
       {
