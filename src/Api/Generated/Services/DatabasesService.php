@@ -106,7 +106,7 @@ class DatabasesService
     /**
      * public.databases.collectorPreview — POST /databases/collector-preview
      *
-     * @param array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection: 'servers'|'tags', servers?: list<non-empty-string>|null} $params
+     * @param array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, auth_method?: 'aws_iam'|'entra_managed_identity'|'gcp_iam'|'kerberos'|'password'|'socket'|'windows_service_identity'|null, connection_type?: 'loopback'|'named_pipe'|'private_network'|'public_endpoint'|'shared_memory'|'socket'|null, provider?: string|null, selection: 'servers'|'tags', servers?: list<non-empty-string>|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return DatabasesCollectorPreview
      */
@@ -225,7 +225,7 @@ class DatabasesService
     /**
      * public.databases.findings — GET /databases/{database_uuid}/findings
      *
-     * @param array{group?: 'configuration'|'hardening'|'schema'|'workload', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, rule?: 'config.binlog_retention_short'|'config.buffer_pool_small'|'config.connections_headroom'|'config.durability_relaxed'|'config.redo_capacity_low'|'config.table_open_cache_small'|'config.tmp_disk_tables_high'|'hardening.local_infile_on'|'hardening.open_accounts'|'hardening.replica_writable'|'hardening.secure_file_priv_empty'|'hardening.secure_transport_off'|'hardening.tls_certificate_expiring'|'schema.digest_table_full'|'schema.no_primary_key'|'schema.redundant_index'|'schema.row_versions_near_limit'|'schema.unused_index'|'workload.examined_vs_sent'|'workload.full_joins'|'workload.no_index_statements', severity?: 'critical'|'info'|'warning', status?: 'dismissed'|'open'|'resolved'} $params
+     * @param array{group?: 'configuration'|'databases'|'durability'|'hardening'|'lifecycle'|'maintenance'|'operations'|'schema'|'workload', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, rule?: 'config.adhoc_plans_bloat'|'config.autogrowth_settings'|'config.autovacuum_off'|'config.binlog_retention_short'|'config.buffer_pool_small'|'config.checkpoints_requested'|'config.connections_headroom'|'config.cost_threshold_default'|'config.durability_relaxed'|'config.express_memory_cap'|'config.idle_in_transaction_timeout_off'|'config.instant_file_initialization_off'|'config.max_server_memory_default'|'config.maxdop_unbounded'|'config.random_page_cost_ssd'|'config.redo_capacity_low'|'config.shared_buffers_default'|'config.slot_wal_unbounded'|'config.statements_max_small'|'config.table_open_cache_small'|'config.temp_files_high'|'config.tempdb_files'|'config.tmp_disk_tables_high'|'config.track_io_timing_off'|'config.vlf_count_high'|'databases.auto_close_or_shrink'|'databases.compatibility_behind'|'databases.owner_not_enabled'|'databases.page_verify_not_checksum'|'databases.query_store_off'|'databases.trustworthy_on'|'durability.checksums_off'|'durability.fsync_off'|'durability.synchronous_commit_off'|'hardening.clr_unsafe'|'hardening.guest_connect'|'hardening.local_infile_on'|'hardening.mixed_mode_auth'|'hardening.monitoring_login_over_privileged'|'hardening.open_accounts'|'hardening.password_encryption_md5'|'hardening.privileged_roles'|'hardening.public_schema_create'|'hardening.replica_writable'|'hardening.sa_enabled'|'hardening.secure_file_priv_empty'|'hardening.secure_transport_off'|'hardening.sql_login_policy_off'|'hardening.ssl_off'|'hardening.surface_area_options'|'hardening.tls_certificate_expiring'|'hardening.tls_not_verified'|'hardening.unencrypted_connections'|'hardening.xp_cmdshell_on'|'lifecycle.extended_support'|'lifecycle.minor_behind'|'lifecycle.non_production_edition'|'lifecycle.out_of_support'|'maintenance.dead_tuples_high'|'maintenance.inactive_slot'|'maintenance.never_vacuumed'|'maintenance.prepared_transaction_old'|'maintenance.table_autovacuum_disabled'|'maintenance.xid_age_high'|'operations.checkdb_stale'|'operations.databases_not_visible'|'operations.log_reuse_wait_stuck'|'operations.sql_agent_stopped'|'schema.digest_table_full'|'schema.disabled_index'|'schema.fk_without_index'|'schema.heap_large'|'schema.invalid_index'|'schema.missing_index_hint'|'schema.no_primary_key'|'schema.redundant_index'|'schema.row_versions_near_limit'|'schema.seq_scan_heavy'|'schema.sequence_near_max'|'schema.untrusted_constraint'|'schema.unused_index'|'workload.examined_vs_sent'|'workload.full_joins'|'workload.no_index_statements', severity?: 'critical'|'info'|'warning', status?: 'dismissed'|'open'|'resolved'} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<DatabasesFindingsItem>
      */
@@ -268,6 +268,22 @@ class DatabasesService
     }
 
     /**
+     * public.databases.operations — GET /databases/{database_uuid}/operations
+     *
+     * @param array{} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return array<string, mixed>
+     */
+    public function operations(string $databaseUuid, array $params = [], RequestOptions|array|null $options = null): array
+    {
+        $result = $this->operations->call('public.databases.operations', ['database_uuid' => $databaseUuid], $params, $options);
+        assert(is_array($result));
+
+        /** @var array<string, mixed> $result */
+        return $result;
+    }
+
+    /**
      * public.databases.pause — POST /databases/{database_uuid}/pause
      *
      * @param array{} $params
@@ -300,7 +316,7 @@ class DatabasesService
     /**
      * public.databases.queries — GET /databases/{database_uuid}/queries
      *
-     * @param array{from?: string, order?: 'asc'|'desc', period?: string, sort?: 'avg_time'|'calls'|'errors'|'impact'|'no_index'|'rows_examined'|'total_time', to?: string} $params
+     * @param array{from?: string, order?: 'asc'|'desc', period?: string, sort?: 'avg_time'|'blocking'|'calls'|'cpu'|'errors'|'impact'|'logical_reads'|'no_index'|'physical_reads'|'plan_count'|'rows'|'rows_examined'|'shared_read'|'temp_written'|'total_time', to?: string} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return DatabasesQueries
      */
@@ -420,7 +436,7 @@ class DatabasesService
     /**
      * public.databases.update — PUT /databases/{database_uuid}
      *
-     * @param array{auth_method?: 'aws_iam'|'entra_managed_identity'|'kerberos'|'password'|'socket'|null, azure_elastic_pool?: string|null, azure_unit?: 'database'|'elastic_pool'|null, ca_source?: 'file'|'rds_bundle'|'system'|null, cloud_identity_ref?: string|null, cloud_resource_ref?: string|null, collectors?: array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection?: 'servers'|'tags', servers?: list<non-empty-string>|null}|null, connection_type?: 'loopback'|'private_network'|'public_endpoint'|'socket'|null, credential_ref?: list<string>|null, description?: string|null, endpoint_database?: string|null, endpoint_host?: string|null, endpoint_instance_name?: string|null, endpoint_port?: int<1, 65535>|null, host_server_uuid?: non-empty-string|null, name?: string, privacy_mode?: 'counts'|'hashed'|'identifiers'|null, provider?: string, provider_edition?: string|null, redaction_key_ref?: list<string>|null, setup_complete?: bool|null, socket_path?: string|null, storage?: array{ceiling_gib?: int<1, 65536>|null}, tag_uuids?: list<non-empty-string|null>|null, tls_mode?: 'none'|'skip_verify'|'strict'|'verify_ca'|'verify_identity'|null, tls_server_name?: string|null} $params
+     * @param array{auth_method?: 'aws_iam'|'entra_managed_identity'|'gcp_iam'|'kerberos'|'password'|'socket'|'windows_service_identity'|null, azure_elastic_pool?: string|null, azure_unit?: 'database'|'elastic_pool'|null, ca_source?: 'file'|'rds_bundle'|'system'|null, cloud_identity_ref?: string|null, cloud_resource_ref?: string|null, collectors?: array{all?: list<non-empty-string>|null, any?: list<non-empty-string>|null, selection?: 'servers'|'tags', servers?: list<non-empty-string>|null}|null, connection_database?: string|null, connection_type?: 'loopback'|'named_pipe'|'private_network'|'public_endpoint'|'shared_memory'|'socket'|'supavisor_session'|null, credential_ref?: list<string>|null, description?: string|null, endpoint_database?: string|null, endpoint_host?: string|null, endpoint_instance_name?: string|null, endpoint_port?: int<1, 65535>|null, host_server_uuid?: non-empty-string|null, name?: string, privacy_mode?: 'counts'|'hashed'|'identifiers'|null, provider?: string, provider_edition?: string|null, redaction_key_ref?: list<string>|null, setup_complete?: bool|null, socket_path?: string|null, storage?: array{ceiling_gib?: int<1, 65536>|null}, tag_uuids?: list<non-empty-string|null>|null, tls_mode?: 'none'|'skip_verify'|'strict'|'verify_ca'|'verify_identity'|null, tls_server_name?: string|null} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float, idempotency_key?: non-empty-string}|null $options
      * @return DatabasesUpdate
      */

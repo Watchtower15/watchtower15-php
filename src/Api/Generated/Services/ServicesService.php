@@ -13,6 +13,8 @@ use WatchTower15\Api\Generated\Models\ServicesCreate;
 use WatchTower15\Api\Generated\Models\ServicesDuplicate;
 use WatchTower15\Api\Generated\Models\ServicesImport;
 use WatchTower15\Api\Generated\Models\ServicesListItem;
+use WatchTower15\Api\Generated\Models\ServicesListMeta;
+use WatchTower15\Api\Generated\Models\ServicesMetrics;
 use WatchTower15\Api\Generated\Models\ServicesPause;
 use WatchTower15\Api\Generated\Models\ServicesReassign;
 use WatchTower15\Api\Generated\Models\ServicesResume;
@@ -144,7 +146,7 @@ class ServicesService
     /**
      * public.services.list — GET /services
      *
-     * @param array{direction?: 'asc'|'desc', include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, search?: string, sort?: 'health'|'last_scan'|'name'|'response_time', tag_uuids?: list<non-empty-string>} $params
+     * @param array{attention?: list<'degrading'|'down'|'snoozed'|'unchecked'>, collector_state?: list<'no_collector'|'paused'|'refused'|'running'>, direction?: 'asc'|'desc', from?: string, health_status?: list<'critical'|'healthy'|'paused'|'unknown'|'warning'>, include_total?: bool, limit?: int<1, 100>, page?: int<1, 2147483647>, per_page?: int<1, 100>, period?: string, search?: string, sort?: 'budget_share'|'health'|'last_scan'|'name'|'response_time'|'uptime', step_types?: list<'dns'|'grpc'|'http'|'icmp'|'smtp'|'tcp'|'tls'|'udp'|'wait'|'websocket'>, tag_uuids?: list<non-empty-string>, to?: string, with_figures?: bool} $params
      * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
      * @return Page<ServicesListItem>
      */
@@ -154,6 +156,21 @@ class ServicesService
         $page = $this->operations->page('public.services.list', [], $params, $options);
 
         return $page;
+    }
+
+    /**
+     * public.services.metrics — GET /services/{service_uuid}/metrics
+     *
+     * @param array{from?: string, period?: string, to?: string} $params
+     * @param RequestOptions|array{timeout?: float, connect_timeout?: float, max_retries?: int<0, 10>, max_retry_wait?: float}|null $options
+     * @return ServicesMetrics
+     */
+    public function metrics(string $serviceUuid, array $params = [], RequestOptions|array|null $options = null): ServicesMetrics
+    {
+        $result = $this->operations->call('public.services.metrics', ['service_uuid' => $serviceUuid], $params, $options);
+        assert($result instanceof ServicesMetrics);
+
+        return $result;
     }
 
     /**

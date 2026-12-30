@@ -15,11 +15,15 @@ final readonly class DatabasesCollectorsCollectorsItem implements Hydratable
      * @param array<string, mixed> $raw The answer as the server sent it, unknown fields included.
      */
     public function __construct(
+        public ?string $agentNetworkAccount,
+        public ?DatabasesCollectorsCollectorsItemAuthWarning $authWarning,
         public bool $eligible,
         public ?string $excludedBecause,
         public ?\DateTimeImmutable $lastProbeAt,
+        public ?string $lastProbeAuthScheme,
         public ?bool $lastProbeOk,
         public ?string $lastProbeReason,
+        public ?int $lastProbeTcpPort,
         public bool $probePending,
         public string $role,
         public ?DatabasesCollectorsCollectorsItemServer $server,
@@ -33,11 +37,15 @@ final readonly class DatabasesCollectorsCollectorsItem implements Hydratable
     public static function fromArray(array $data): static
     {
         return new static(
+            agentNetworkAccount: isset($data['agent_network_account']) ? Hydrate::string($data['agent_network_account']) : null,
+            authWarning: isset($data['auth_warning']) ? DatabasesCollectorsCollectorsItemAuthWarning::fromArray(Hydrate::array($data['auth_warning'])) : null,
             eligible: Hydrate::bool($data['eligible'] ?? null),
             excludedBecause: isset($data['excluded_because']) ? Hydrate::string($data['excluded_because']) : null,
             lastProbeAt: isset($data['last_probe_at']) ? Hydrate::instant($data['last_probe_at']) : null,
+            lastProbeAuthScheme: isset($data['last_probe_auth_scheme']) ? Hydrate::string($data['last_probe_auth_scheme']) : null,
             lastProbeOk: isset($data['last_probe_ok']) ? Hydrate::bool($data['last_probe_ok']) : null,
             lastProbeReason: isset($data['last_probe_reason']) ? Hydrate::string($data['last_probe_reason']) : null,
+            lastProbeTcpPort: isset($data['last_probe_tcp_port']) ? Hydrate::int($data['last_probe_tcp_port']) : null,
             probePending: Hydrate::bool($data['probe_pending'] ?? null),
             role: Hydrate::string($data['role'] ?? null),
             server: isset($data['server']) ? DatabasesCollectorsCollectorsItemServer::fromArray(Hydrate::array($data['server'])) : null,

@@ -17,6 +17,7 @@ final readonly class DatabasesCreateCredentialsKeys implements Hydratable
     public function __construct(
         public ?string $keytab,
         public ?string $password,
+        public ?string $providerApiKey,
         public string $redactionKey,
         public ?string $user,
         private array $raw = [],
@@ -31,6 +32,7 @@ final readonly class DatabasesCreateCredentialsKeys implements Hydratable
         return new static(
             keytab: isset($data['keytab']) ? Hydrate::string($data['keytab']) : null,
             password: isset($data['password']) ? Hydrate::string($data['password']) : null,
+            providerApiKey: isset($data['provider_api_key']) ? Hydrate::string($data['provider_api_key']) : null,
             redactionKey: Hydrate::string($data['redaction_key'] ?? null),
             user: isset($data['user']) ? Hydrate::string($data['user']) : null,
             raw: $data,

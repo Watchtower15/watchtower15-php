@@ -17,6 +17,7 @@ final readonly class DatabasesQueries implements Hydratable
      */
     public function __construct(
         public bool $available,
+        public string $engine,
         public ?DatabasesQueriesOther $other,
         public ?string $reason,
         public array $statements,
@@ -33,6 +34,7 @@ final readonly class DatabasesQueries implements Hydratable
     {
         return new static(
             available: Hydrate::bool($data['available'] ?? null),
+            engine: Hydrate::string($data['engine'] ?? null),
             other: isset($data['other']) ? DatabasesQueriesOther::fromArray(Hydrate::array($data['other'])) : null,
             reason: isset($data['reason']) ? Hydrate::string($data['reason']) : null,
             statements: Hydrate::list($data['statements'] ?? null, static fn (mixed $row): DatabasesQueriesStatementsItem => DatabasesQueriesStatementsItem::fromArray(Hydrate::array($row))),

@@ -11,7 +11,7 @@ use WatchTower15\Api\Hydratable;
 /** What the runtime reads: one row per generated operation. */
 final class OperationTable
 {
-    public const SPEC_SHA256 = '4f3b7f326e3815ac434fa28b9f8b3505f2221705cfcf77aa5536993bce621112';
+    public const SPEC_SHA256 = 'bfb9993574d3b5e824e112055dba7098d1917da35b3508eceac9aafc759ee3f2';
 
     /**
      * @var array<string, array{method: string, path: string, pathParams: list<string>, query: list<string>, body: list<string>|null, paged: bool, meta: class-string<Hydratable>|null, model: class-string<Hydratable>|null, status: int, idempotent: bool}>
@@ -442,7 +442,7 @@ final class OperationTable
             'path' => '/databases/collector-preview',
             'pathParams' => [],
             'query' => [],
-            'body' => ['all', 'any', 'selection', 'servers'],
+            'body' => ['all', 'any', 'auth_method', 'connection_type', 'provider', 'selection', 'servers'],
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\DatabasesCollectorPreview::class,
@@ -566,6 +566,18 @@ final class OperationTable
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\DatabasesMetrics::class,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.databases.operations' => [
+            'method' => 'GET',
+            'path' => '/databases/{database_uuid}/operations',
+            'pathParams' => ['database_uuid'],
+            'query' => [],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => null,
             'status' => 200,
             'idempotent' => true,
         ],
@@ -694,7 +706,7 @@ final class OperationTable
             'path' => '/databases/{database_uuid}',
             'pathParams' => ['database_uuid'],
             'query' => [],
-            'body' => ['auth_method', 'azure_elastic_pool', 'azure_unit', 'ca_source', 'cloud_identity_ref', 'cloud_resource_ref', 'collectors', 'connection_type', 'credential_ref', 'description', 'endpoint_database', 'endpoint_host', 'endpoint_instance_name', 'endpoint_port', 'host_server_uuid', 'name', 'privacy_mode', 'provider', 'provider_edition', 'redaction_key_ref', 'setup_complete', 'socket_path', 'storage', 'tag_uuids', 'tls_mode', 'tls_server_name'],
+            'body' => ['auth_method', 'azure_elastic_pool', 'azure_unit', 'ca_source', 'cloud_identity_ref', 'cloud_resource_ref', 'collectors', 'connection_database', 'connection_type', 'credential_ref', 'description', 'endpoint_database', 'endpoint_host', 'endpoint_instance_name', 'endpoint_port', 'host_server_uuid', 'name', 'privacy_mode', 'provider', 'provider_edition', 'redaction_key_ref', 'setup_complete', 'socket_path', 'storage', 'tag_uuids', 'tls_mode', 'tls_server_name'],
             'paged' => false,
             'meta' => null,
             'model' => \WatchTower15\Api\Generated\Models\DatabasesUpdate::class,
@@ -2025,11 +2037,23 @@ final class OperationTable
             'method' => 'GET',
             'path' => '/services',
             'pathParams' => [],
-            'query' => ['direction', 'include_total', 'limit', 'page', 'per_page', 'search', 'sort', 'tag_uuids'],
+            'query' => ['attention', 'collector_state', 'direction', 'from', 'health_status', 'include_total', 'limit', 'page', 'per_page', 'period', 'search', 'sort', 'step_types', 'tag_uuids', 'to', 'with_figures'],
             'body' => null,
             'paged' => true,
-            'meta' => null,
+            'meta' => \WatchTower15\Api\Generated\Models\ServicesListMeta::class,
             'model' => \WatchTower15\Api\Generated\Models\ServicesListItem::class,
+            'status' => 200,
+            'idempotent' => true,
+        ],
+        'public.services.metrics' => [
+            'method' => 'GET',
+            'path' => '/services/{service_uuid}/metrics',
+            'pathParams' => ['service_uuid'],
+            'query' => ['from', 'period', 'to'],
+            'body' => null,
+            'paged' => false,
+            'meta' => null,
+            'model' => \WatchTower15\Api\Generated\Models\ServicesMetrics::class,
             'status' => 200,
             'idempotent' => true,
         ],
